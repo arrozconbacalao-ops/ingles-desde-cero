@@ -3017,15 +3017,18 @@
       `;
     }
 
-    function renderExerciseCard(ex, modId) {
+    function renderExerciseCard(ex, modId, badgeText = "") {
       const saved = state.progress[modId]?.exercises?.[ex.id];
       const draft = state.exerciseDrafts[ex.id] || {};
       const checked = state.exerciseChecked[ex.id];
 
       return `
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm" data-exercise-id="${ex.id}">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm scroll-mt-24" data-exercise-id="${ex.id}">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <h4 class="font-extrabold text-slate-900 text-base">${escapeHtml(ex.title)}</h4>
+            <div class="flex flex-wrap items-center gap-2">
+              ${badgeText ? `<span class="px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold bg-brand-50 text-brand-800 border border-brand-200">${escapeHtml(badgeText)}</span>` : ""}
+              <h4 class="font-extrabold text-slate-900 text-base">${escapeHtml(ex.title)}</h4>
+            </div>
             ${saved ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">Mejor nota: ${saved.score}/${saved.total}</span>` : ""}
           </div>
           <p class="text-sm text-slate-600 mb-5">${escapeHtml(ex.instruction)}</p>
@@ -3258,23 +3261,48 @@
         `;
       } else if (state.activeTab === "final") {
         const levels = [
-          { id: "level1", label: "Nivel 1 · Fácil (3 ejercicios)" },
-          { id: "level2", label: "Nivel 2 · Medio (3 ejercicios)" },
-          { id: "level3", label: "Nivel 3 · Difícil (3 ejercicios)" }
+          { id: "level1", label: "Nivel 1 · Fácil" },
+          { id: "level2", label: "Nivel 2 · Medio" },
+          { id: "level3", label: "Nivel 3 · Difícil" }
         ];
         const exercises = mod.finalChallenge[state.activeFinalLevel] || [];
+        const savedMap = state.progress[mod.id]?.exercises || {};
         tabBody = `
           <div class="space-y-6">
             <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
-              <h3 class="font-extrabold text-brand-900 mb-1">Bloque final de consolidación (9 ejercicios · 45 frases)</h3>
-              <p class="text-sm text-slate-600 mb-4">Practica de forma intensiva toda la gramática y las 20 palabras de vocabulario del Módulo ${mod.number}: 3 ejercicios de 5 frases en cada nivel.</p>
-              <div class="flex flex-wrap gap-2">
-                ${levels.map((lv) => `
-                  <button type="button" data-action="switch-final-level" data-level="${lv.id}" class="min-h-[42px] px-4 py-2 rounded-xl text-sm font-bold border transition ${state.activeFinalLevel === lv.id ? "bg-brand-900 text-white border-brand-900" : "bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200"}">${lv.label}</button>
-                `).join("")}
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <h3 class="font-extrabold text-brand-900">Bloque final de consolidación (3 niveles · 9 ejercicios · 45 frases)</h3>
+                <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700">3 ejercicios × 5 frases por nivel</span>
+              </div>
+              <p class="text-sm text-slate-600 mb-4">Selecciona un nivel de dificultad para ver sus 3 ejercicios completos (15 frases por nivel) combinando la gramática y el vocabulario del Módulo ${mod.number}.</p>
+              <div class="flex flex-wrap gap-2 mb-4">
+                ${levels.map((lv) => {
+                  const lvExercises = mod.finalChallenge[lv.id] || [];
+                  const doneCount = lvExercises.filter((e) => savedMap[e.id]?.completed).length;
+                  const totalSentences = lvExercises.reduce((acc, e) => acc + e.items.length, 0);
+                  return `
+                    <button type="button" data-action="switch-final-level" data-level="${lv.id}" class="min-h-[44px] px-4 py-2 rounded-xl text-sm font-bold border transition flex items-center gap-2 ${state.activeFinalLevel === lv.id ? "bg-brand-900 text-white border-brand-900 shadow-sm" : "bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200"}">
+                      <span>${lv.label}</span>
+                      <span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold ${state.activeFinalLevel === lv.id ? "bg-white/20 text-white" : "bg-white text-slate-600 border border-slate-200"}">${doneCount}/${lvExercises.length} · ${totalSentences} frases</span>
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+
+              <!-- Acceso rápido a los 3 ejercicios del nivel activo -->
+              <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2">
+                <span class="text-xs font-bold text-slate-500 mr-1">Ejercicios en este nivel:</span>
+                ${exercises.map((ex, i) => {
+                  const isDone = Boolean(savedMap[ex.id]?.completed);
+                  return `
+                    <button type="button" data-action="scroll-to-ex" data-ex="${ex.id}" class="px-3 py-1.5 rounded-lg text-xs font-bold border transition ${isDone ? "bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100" : "bg-brand-50 text-brand-800 border-brand-200 hover:bg-brand-100"}">
+                      ${isDone ? "✓ " : ""}Ejercicio ${i + 1} (${ex.items.length} frases)
+                    </button>
+                  `;
+                }).join("")}
               </div>
             </div>
-            ${exercises.map((ex) => renderExerciseCard(ex, mod.id)).join("")}
+            ${exercises.map((ex, i) => renderExerciseCard(ex, mod.id, `Ejercicio ${i + 1} de ${exercises.length} · ${ex.items.length} frases`)).join("")}
           </div>
         `;
       }
@@ -3636,6 +3664,9 @@
       } else if (action === "switch-final-level") {
         state.activeFinalLevel = btn.dataset.level;
         render();
+      } else if (action === "scroll-to-ex") {
+        const target = document.querySelector(`[data-exercise-id="${btn.dataset.ex}"]`);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
       } else if (action === "select-mcq") {
         const { ex, idx, val } = btn.dataset;
         if (!state.exerciseDrafts[ex]) state.exerciseDrafts[ex] = {};
