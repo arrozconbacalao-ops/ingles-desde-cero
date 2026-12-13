@@ -119,11 +119,11 @@
     function initFirebaseIfConfigured() {
       try {
         if (
-          USER_FIREBASE_CONFIG &&
-          USER_FIREBASE_CONFIG.apiKey &&
-          USER_FIREBASE_CONFIG.apiKey !== "PEGA_AQUI_TU_API_KEY"
+          firebaseConfig &&
+          firebaseConfig.apiKey &&
+          firebaseConfig.apiKey !== "PEGA_AQUI_TU_API_KEY"
         ) {
-          const app = initializeApp(USER_FIREBASE_CONFIG);
+          const app = initializeApp(firebaseConfig);
           db = getFirestore(app);
           isFirebaseLive = true;
         }
@@ -644,63 +644,114 @@
           level1: [
             {
               id: "ex_m1_f1a",
-              title: "Nivel 1 (Básico) — Repaso rápido",
-              instruction: "Combina el verbo to be y el vocabulario clave del módulo.",
+              title: "Nivel Fácil — Ejercicio 1: Verbo to be en contexto",
+              instruction: "Elige la forma correcta del verbo to be para completar cada frase.",
               items: [
-                { type: "mcq", prompt: "My teacher ___ in front of the whiteboard.", options: ["am", "is", "are"], answer: "is", explanation: "'My teacher' es 3.ª persona singular (He/She) → 'is'." },
-                { type: "mcq", prompt: "___ are you from? — I am from Mexico.", options: ["Who", "Where", "What"], answer: "Where", explanation: "'Where' significa dónde." },
-                { type: "mcq", prompt: "Saturday and Sunday are the ___.", options: ["weekend", "Monday", "desk"], answer: "weekend", explanation: "'Weekend' significa fin de semana." }
+                { type: "mcq", prompt: "My teacher ___ in front of the whiteboard.", options: ["am", "is", "are"], answer: "is", explanation: "'My teacher' equivale a He/She (3.ª persona singular) → 'is'." },
+                { type: "mcq", prompt: "I ___ a new student in class 1A.", options: ["am", "is", "are"], answer: "am", explanation: "El sujeto 'I' siempre va con 'am'." },
+                { type: "mcq", prompt: "Hugo and Carla ___ my classmates.", options: ["am", "is", "are"], answer: "are", explanation: "'Hugo and Carla' es plural ('They') → 'are'." },
+                { type: "mcq", prompt: "My pencil case ___ blue and green.", options: ["am", "is", "are"], answer: "is", explanation: "'My pencil case' es un objeto singular ('It') → 'is'." },
+                { type: "mcq", prompt: "We ___ from Spain, so we are Spanish.", options: ["am", "is", "are"], answer: "are", explanation: "Con 'We' siempre usamos 'are'." }
               ]
             },
             {
               id: "ex_m1_f1b",
-              title: "Nivel 1 (Básico) — Artículos y clase",
-              instruction: "Selecciona la opción correcta.",
+              title: "Nivel Fácil — Ejercicio 2: Artículos a / an y material de clase",
+              instruction: "Selecciona el artículo o la palabra de vocabulario correcta.",
               items: [
                 { type: "mcq", prompt: "This is ___ eraser.", options: ["a", "an", "are"], answer: "an", explanation: "'Eraser' empieza por sonido vocal → 'an'." },
-                { type: "mcq", prompt: "We ___ students in 1st ESO.", options: ["am", "is", "are"], answer: "are", explanation: "'We' va siempre con 'are'." }
+                { type: "mcq", prompt: "I carry my notebook and ruler in my ___.", options: ["backpack", "Monday", "country"], answer: "backpack", explanation: "'Backpack' significa mochila." },
+                { type: "mcq", prompt: "She has ___ red notebook on her desk.", options: ["a", "an", "—"], answer: "a", explanation: "'Red' empieza por sonido consonante → 'a'." },
+                { type: "mcq", prompt: "Saturday and Sunday are the ___.", options: ["weekend", "January", "whiteboard"], answer: "weekend", explanation: "'Weekend' significa fin de semana." },
+                { type: "mcq", prompt: "Mr. Torres is ___ English teacher.", options: ["a", "an", "are"], answer: "an", explanation: "'English' empieza por sonido vocal (/ɪ/) → 'an'." }
+              ]
+            },
+            {
+              id: "ex_m1_f1c",
+              title: "Nivel Fácil — Ejercicio 3: Wh- questions y días/meses",
+              instruction: "Elige la opción adecuada para cada pregunta o frase.",
+              items: [
+                { type: "mcq", prompt: "___ are you from? — I am from Mexico.", options: ["Who", "Where", "What"], answer: "Where", explanation: "'Where' significa dónde." },
+                { type: "mcq", prompt: "___ is your English teacher? — Ms. Gómez.", options: ["Who", "Where", "How old"], answer: "Who", explanation: "Preguntamos por una persona → 'Who' (Quién)." },
+                { type: "mcq", prompt: "School starts in ___ after the summer.", options: ["September", "Friday", "desk"], answer: "September", explanation: "'September' es septiembre." },
+                { type: "mcq", prompt: "___ is your favourite colour? — Blue.", options: ["Who", "What", "Where"], answer: "What", explanation: "'What' significa qué / cuál." },
+                { type: "mcq", prompt: "The first month of the year is ___.", options: ["Monday", "January", "September"], answer: "January", explanation: "'January' es enero." }
               ]
             }
           ],
           level2: [
             {
               id: "ex_m1_f2a",
-              title: "Nivel 2 (Intermedio) — Huecos en diálogo",
+              title: "Nivel Medio — Ejercicio 1: Diálogo de presentación",
               instruction: "Escribe la palabra que falta en cada hueco.",
               items: [
                 { type: "fill", prompt: "A: ___ old are you? B: I am 14.", answer: "How", explanation: "Para preguntar la edad usamos 'How old'." },
-                { type: "fill", prompt: "A: Are you Spanish? B: Yes, I ___.", answer: "am", explanation: "En respuesta corta afirmativa con 'I' usamos 'Yes, I am' (sin contraer)." },
-                { type: "fill", prompt: "Write the plural of 'child': Two ___ are in the library.", answer: "children", explanation: "'Child' tiene plural irregular: 'children'." }
+                { type: "fill", prompt: "A: Are you Spanish? B: Yes, I ___.", answer: "am", explanation: "Respuesta corta afirmativa con 'I' → 'Yes, I am'." },
+                { type: "fill", prompt: "A: ___ is your name? B: My name is Leo.", answer: "What", explanation: "'What is your name?' = ¿Cómo te llamas?" },
+                { type: "fill", prompt: "A: Is Lucas from Italy? B: No, he ___.", answer: "isn't", altAnswers: ["is not"], explanation: "Respuesta corta negativa con 'he' → 'No, he isn't'." },
+                { type: "fill", prompt: "A: Where ___ your classmates from? B: They are from Madrid.", answer: "are", explanation: "'Your classmates' es plural → 'are'." }
               ]
             },
             {
               id: "ex_m1_f2b",
-              title: "Nivel 2 (Intermedio) — Construcción",
-              instruction: "Completa con vocabulario y gramática del módulo.",
+              title: "Nivel Medio — Ejercicio 2: Plurales y negativas",
+              instruction: "Completa con el plural correcto o la forma negativa de to be.",
+              items: [
+                { type: "fill", prompt: "Plural de 'child': Two ___ are in the classroom.", answer: "children", explanation: "'Child' tiene plural irregular: 'children'." },
+                { type: "fill", prompt: "Plural de 'person': There are twenty ___ in my class.", answer: "people", explanation: "'Person' tiene plural irregular: 'people'." },
+                { type: "fill", prompt: "Negativa: They ___ (no son) teachers; they are students.", answer: "aren't", altAnswers: ["are not"], explanation: "Negativa de 'They are' → 'aren't / are not'." },
+                { type: "fill", prompt: "Plural de 'box': Three ___ are on the desk.", answer: "boxes", explanation: "Las palabras acabadas en -x añaden -es: 'boxes'." },
+                { type: "fill", prompt: "Negativa: I ___ (no estoy) late for class today.", answer: "'m not", altAnswers: ["am not"], explanation: "Negativa con 'I' → 'am not / 'm not'." }
+              ]
+            },
+            {
+              id: "ex_m1_f2c",
+              title: "Nivel Medio — Ejercicio 3: Vocabulario escolar en contexto",
+              instruction: "Escribe en inglés la palabra indicada entre paréntesis.",
               items: [
                 { type: "fill", prompt: "My books are on the ___ (pupitre).", answer: "desk", explanation: "'Desk' significa pupitre." },
-                { type: "fill", prompt: "They ___ (no son) from Italy; they are from France.", answer: "aren't", altAnswers: ["are not"], explanation: "Negativa de 'They are' → 'aren't / are not'." }
+                { type: "fill", prompt: "The teacher writes on the ___ (pizarra blanca).", answer: "whiteboard", explanation: "'Whiteboard' significa pizarra blanca." },
+                { type: "fill", prompt: "I need a ___ (regla) for Maths class.", answer: "ruler", explanation: "'Ruler' significa regla." },
+                { type: "fill", prompt: "Marta is my favourite ___ (compañera de clase).", answer: "classmate", explanation: "'Classmate' significa compañero/a de clase." },
+                { type: "fill", prompt: "My pens are inside my ___ (estuche).", answer: "pencil case", explanation: "'Pencil case' significa estuche." }
               ]
             }
           ],
           level3: [
             {
               id: "ex_m1_f3a",
-              title: "Nivel 3 (Avanzado) — Detecta y corrige el error",
-              instruction: "Escribe la palabra correcta que corrige el error subrayado en cada frase.",
+              title: "Nivel Difícil — Ejercicio 1: Detecta y corrige el error",
+              instruction: "Escribe la palabra o forma correcta que corrige el error de cada frase.",
               items: [
-                { type: "fill", prompt: "Error: 'My classmates is very funny.' → Corrección:", answer: "are", explanation: "'Classmates' es plural ('They'), así que requiere 'are'." },
-                { type: "fill", prompt: "Error: 'I have a orange pencil case.' → Corrección del artículo:", answer: "an", explanation: "Delante de 'orange' (sonido vocal) se usa 'an'." },
-                { type: "fill", prompt: "Error: 'Is Monday your favourite day? Yes, it's.' → Forma correcta sin contraer:", answer: "it is", explanation: "Las respuestas cortas afirmativas nunca se contraen: 'Yes, it is'." }
+                { type: "fill", prompt: "Error: 'My classmates is very friendly.' → Verbo correcto:", answer: "are", explanation: "'Classmates' es plural ('They'), así que necesita 'are'." },
+                { type: "fill", prompt: "Error: 'I have 13 years old.' → Verbo correcto:", answer: "am", explanation: "En inglés la edad se dice con 'to be': 'I am 13 years old'." },
+                { type: "fill", prompt: "Error: 'She has a orange backpack.' → Artículo correcto:", answer: "an", explanation: "Delante de 'orange' (sonido vocal) usamos 'an'." },
+                { type: "fill", prompt: "Error: 'Is Monday your favourite day? Yes, it's.' → Forma sin contraer:", answer: "it is", explanation: "Las respuestas cortas afirmativas nunca se contraen: 'Yes, it is'." },
+                { type: "fill", prompt: "Error: 'They are a students.' → Escribe el sustantivo sin el artículo sobrante:", answer: "students", explanation: "Con plurales nunca se usa 'a/an': 'They are students'." }
               ]
             },
             {
               id: "ex_m1_f3b",
-              title: "Nivel 3 (Avanzado) — Cloze integrador",
-              instruction: "Completa el texto breve sin pistas cerradas.",
+              title: "Nivel Difícil — Ejercicio 2: Cloze integrador (Perfil)",
+              instruction: "Completa el perfil sin opciones cerradas.",
               items: [
-                { type: "fill", prompt: "Hello! My ___ is Carla and I am from Spain.", answer: "name", explanation: "'My name is...' = Me llamo..." },
-                { type: "fill", prompt: "___ is your English teacher? — Ms. Parker.", answer: "Who", explanation: "Usamos 'Who' para preguntar por personas." }
+                { type: "fill", prompt: "Hello! My ___ is Carla and I am 13 years old.", answer: "name", explanation: "'My name is...' = Me llamo..." },
+                { type: "fill", prompt: "I am ___ Zaragoza, so my nationality is Spanish.", answer: "from", explanation: "Para indicar origen usamos 'from'." },
+                { type: "fill", prompt: "___ is your English teacher? — Ms. Parker.", answer: "Who", explanation: "Usamos 'Who' para preguntar por personas." },
+                { type: "fill", prompt: "I always have ___ eraser and two notebooks in my backpack.", answer: "an", explanation: "'Eraser' empieza por vocal → 'an'." },
+                { type: "fill", prompt: "My favourite day is ___ (viernes) because the weekend starts!", answer: "Friday", explanation: "'Friday' es viernes y va siempre en mayúscula." }
+              ]
+            },
+            {
+              id: "ex_m1_f3c",
+              title: "Nivel Difícil — Ejercicio 3: Construcción y traducción guiada",
+              instruction: "Escribe la frase completa en inglés (cuida mayúsculas y orden).",
+              items: [
+                { type: "fill", prompt: "Ordena: not / am / I / from / France → ___", answer: "I am not from France.", altAnswers: ["I am not from France", "I'm not from France", "I'm not from France."], explanation: "Sujeto (I) + am not + complemento (from France)." },
+                { type: "fill", prompt: "Traduce: ¿De dónde eres? → ___", answer: "Where are you from?", altAnswers: ["Where are you from"], explanation: "'Where are you from?' es la pregunta estándar de origen." },
+                { type: "fill", prompt: "Ordena: is / notebook / a / It / blue → ___", answer: "It is a blue notebook.", altAnswers: ["It is a blue notebook", "It's a blue notebook", "It's a blue notebook."], explanation: "En inglés el adjetivo ('blue') va delante del sustantivo ('notebook')." },
+                { type: "fill", prompt: "Traduce: ¿Cuántos años tiene ella? → ___", answer: "How old is she?", altAnswers: ["How old is she"], explanation: "'How old' + is + she?" },
+                { type: "fill", prompt: "Pasa a pregunta: 'You are in class 1B.' → ___", answer: "Are you in class 1B?", altAnswers: ["Are you in class 1B"], explanation: "Invertimos el verbo 'Are' y el sujeto 'you'." }
               ]
             }
           ]
@@ -880,60 +931,114 @@
           level1: [
             {
               id: "ex_m2_f1a",
-              title: "Nivel 1 (Básico) — Familia y posesión",
+              title: "Nivel Fácil — Ejercicio 1: Familia y have got",
               instruction: "Selecciona la opción correcta.",
               items: [
-                { type: "mcq", prompt: "My mum's sister is my ___.", options: ["aunt", "uncle", "grandparents"], answer: "aunt", explanation: "'Aunt' significa tía." },
-                { type: "mcq", prompt: "I ___ got a new wallet.", options: ["has", "have", "am"], answer: "have", explanation: "'I' va siempre con 'have got'." }
+                { type: "mcq", prompt: "My mum's sister is my ___.", options: ["aunt", "uncle", "cousin"], answer: "aunt", explanation: "'Aunt' significa tía." },
+                { type: "mcq", prompt: "I ___ got a new wallet.", options: ["has", "have", "am"], answer: "have", explanation: "'I' va siempre con 'have got'." },
+                { type: "mcq", prompt: "My brother ___ got short curly hair.", options: ["have", "has", "is"], answer: "has", explanation: "'My brother' ('He') usa 'has got'." },
+                { type: "mcq", prompt: "My mum and dad are my ___.", options: ["parents", "grandparents", "cousins"], answer: "parents", explanation: "'Parents' significa padres." },
+                { type: "mcq", prompt: "We ___ got two laptops at home.", options: ["has", "have", "are"], answer: "have", explanation: "'We' va con 'have got'." }
               ]
             },
             {
               id: "ex_m2_f1b",
-              title: "Nivel 1 (Básico) — Demostrativos",
-              instruction: "Elige el demostrativo correcto.",
+              title: "Nivel Fácil — Ejercicio 2: Demostrativos y objetos",
+              instruction: "Elige el demostrativo o el objeto correcto.",
               items: [
                 { type: "mcq", prompt: "___ smartphone in my hand is cool.", options: ["This", "Those", "These"], answer: "This", explanation: "Singular y cerca → 'This'." },
-                { type: "mcq", prompt: "___ students over there are in 2B.", options: ["That", "This", "Those"], answer: "Those", explanation: "Plural y lejos ('over there') → 'Those'." }
+                { type: "mcq", prompt: "___ students over there are in 2B.", options: ["That", "This", "Those"], answer: "Those", explanation: "Plural y lejos ('over there') → 'Those'." },
+                { type: "mcq", prompt: "___ headphones here are red.", options: ["This", "These", "That"], answer: "These", explanation: "'Headphones' es plural y cerca ('here') → 'These'." },
+                { type: "mcq", prompt: "___ house over there is my uncle's house.", options: ["That", "These", "Those"], answer: "That", explanation: "Singular y lejos ('over there') → 'That'." },
+                { type: "mcq", prompt: "I put my money in my ___.", options: ["wallet", "glasses", "headphones"], answer: "wallet", explanation: "'Wallet' significa cartera." }
+              ]
+            },
+            {
+              id: "ex_m2_f1c",
+              title: "Nivel Fácil — Ejercicio 3: Posesivos y adjetivos",
+              instruction: "Elige la palabra adecuada.",
+              items: [
+                { type: "mcq", prompt: "Lucas is my friend. ___ laptop is black.", options: ["Her", "His", "Their"], answer: "His", explanation: "Posesivo para chico ('He') → 'His'." },
+                { type: "mcq", prompt: "Nora is my cousin. ___ eyes are green.", options: ["His", "Her", "Our"], answer: "Her", explanation: "Posesivo para chica ('She') → 'Her'." },
+                { type: "mcq", prompt: "He makes everyone laugh. He is very ___.", options: ["shy", "funny", "short"], answer: "funny", explanation: "'Funny' significa divertido/gracioso." },
+                { type: "mcq", prompt: "She gets great marks. She is very ___.", options: ["clever", "curly", "tall"], answer: "clever", explanation: "'Clever' significa lista/inteligente." },
+                { type: "mcq", prompt: "My aunt wears ___ to read.", options: ["glasses", "wallet", "straight hair"], answer: "glasses", explanation: "'Glasses' significa gafas." }
               ]
             }
           ],
           level2: [
             {
               id: "ex_m2_f2a",
-              title: "Nivel 2 (Intermedio) — Huecos",
-              instruction: "Escribe la forma correcta.",
+              title: "Nivel Medio — Ejercicio 1: Preguntas y negativas con have got",
+              instruction: "Escribe la forma correcta en cada hueco.",
               items: [
-                { type: "fill", prompt: "___ she got glasses? — Yes, she has.", answer: "Has", explanation: "Preguntas con 'she' empiezan con 'Has'." },
-                { type: "fill", prompt: "We love ___ (nuestros) grandparents.", answer: "our", explanation: "Posesivo de 'We' es 'our'." }
+                { type: "fill", prompt: "___ she got glasses? — Yes, she has.", answer: "Has", explanation: "Las preguntas con 'she' empiezan por 'Has'." },
+                { type: "fill", prompt: "We love ___ (nuestros) grandparents.", answer: "our", explanation: "El posesivo de 'We' es 'our'." },
+                { type: "fill", prompt: "I ___ (no tengo) got a sister.", answer: "haven't", altAnswers: ["have not"], explanation: "Negativa de 'I have got' → 'haven't got'." },
+                { type: "fill", prompt: "___ you got headphones in your backpack?", answer: "Have", explanation: "Pregunta con 'you' → 'Have you got...?'" },
+                { type: "fill", prompt: "They ___ (tienen) got a friendly dog.", answer: "have", altAnswers: ["'ve"], explanation: "Con 'They' usamos 'have got'." }
               ]
             },
             {
               id: "ex_m2_f2b",
-              title: "Nivel 2 (Intermedio) — Genitivo sajón",
-              instruction: "Reescribe usando 's.",
+              title: "Nivel Medio — Ejercicio 2: Genitivo sajón y descripción",
+              instruction: "Completa con 's o el vocabulario correcto.",
               items: [
                 { type: "fill", prompt: "La cartera de Marcos → ___ wallet", answer: "Marcos's", altAnswers: ["Marcos'"], explanation: "Añadimos 's al poseedor: Marcos's wallet." },
-                { type: "fill", prompt: "He has got ___ (listo/inteligente) ideas.", answer: "clever", explanation: "'Clever' significa listo/inteligente." }
+                { type: "fill", prompt: "El móvil de Elena → ___ smartphone", answer: "Elena's", explanation: "Dueño + 's + objeto: Elena's smartphone." },
+                { type: "fill", prompt: "He has got ___ (listo/inteligente) ideas.", answer: "clever", explanation: "'Clever' significa listo/inteligente." },
+                { type: "fill", prompt: "My cousin is not tall; he is ___ (bajo).", answer: "short", explanation: "El opuesto de 'tall' es 'short'." },
+                { type: "fill", prompt: "She hasn't got curly hair; she has got ___ hair (pelo liso).", answer: "straight", explanation: "'Straight hair' significa pelo liso." }
+              ]
+            },
+            {
+              id: "ex_m2_f2c",
+              title: "Nivel Medio — Ejercicio 3: Orden de adjetivos y familia",
+              instruction: "Completa las frases en inglés.",
+              items: [
+                { type: "fill", prompt: "My father's brother is my ___ (tío).", answer: "uncle", explanation: "'Uncle' significa tío." },
+                { type: "fill", prompt: "My parents' parents are my ___ (abuelos).", answer: "grandparents", explanation: "'Grandparents' significa abuelos." },
+                { type: "fill", prompt: "Ordena: hair / curly / brown → She has got ___.", answer: "brown curly hair", altAnswers: ["curly brown hair"], explanation: "Los adjetivos van siempre delante del sustantivo 'hair'." },
+                { type: "fill", prompt: "My sister is a bit ___ (tímida) with new people.", answer: "shy", explanation: "'Shy' significa tímida." },
+                { type: "fill", prompt: "I listen to music with my ___ (auriculares).", answer: "headphones", explanation: "'Headphones' significa auriculares." }
               ]
             }
           ],
           level3: [
             {
               id: "ex_m2_f3a",
-              title: "Nivel 3 (Avanzado) — Corrige el error",
-              instruction: "Escribe la corrección exacta.",
+              title: "Nivel Difícil — Ejercicio 1: Detecta y corrige el error",
+              instruction: "Escribe la palabra correcta que corrige cada error.",
               items: [
                 { type: "fill", prompt: "Error: 'She have got straight hair.' → Verbo correcto:", answer: "has", explanation: "Con 'She' usamos 'has got'." },
-                { type: "fill", prompt: "Error: 'They are talls boys.' → Adjetivo correcto:", answer: "tall", explanation: "Los adjetivos nunca llevan -s en inglés: 'tall boys'." }
+                { type: "fill", prompt: "Error: 'They are talls boys.' → Adjetivo correcto:", answer: "tall", explanation: "Los adjetivos nunca llevan -s de plural en inglés." },
+                { type: "fill", prompt: "Error: 'This headphones are new.' → Demostrativo correcto:", answer: "These", explanation: "'Headphones' es plural → 'These'." },
+                { type: "fill", prompt: "Error: 'That is the laptop of David.' → Genitivo sajón (2 palabras):", answer: "David's laptop", explanation: "En inglés usamos genitivo sajón: 'David's laptop'." },
+                { type: "fill", prompt: "Error: 'My sister is 15. His name is Sara.' → Posesivo correcto:", answer: "Her", explanation: "Sara es chica → 'Her'." }
               ]
             },
             {
               id: "ex_m2_f3b",
-              title: "Nivel 3 (Avanzado) — Integración",
-              instruction: "Completa el mini-texto.",
+              title: "Nivel Difícil — Ejercicio 2: Cloze integrador (Módulos 1 y 2)",
+              instruction: "Completa el mini-texto sin pistas cerradas.",
               items: [
                 { type: "fill", prompt: "This is Paula. ___ (Su) brother is 12 years old.", answer: "Her", explanation: "Paula es chica → 'Her'." },
-                { type: "fill", prompt: "He ___ (no tiene) got headphones.", answer: "hasn't", altAnswers: ["has not"], explanation: "Negativa con 'He' → 'hasn't got'." }
+                { type: "fill", prompt: "He ___ (no tiene) got headphones, only a smartphone.", answer: "hasn't", altAnswers: ["has not"], explanation: "Negativa con 'He' → 'hasn't got'." },
+                { type: "fill", prompt: "Paula and her brother ___ (son) very friendly.", answer: "are", explanation: "Sujeto plural ('They') con to be → 'are'." },
+                { type: "fill", prompt: "They live with ___ (sus) parents and grandparents.", answer: "their", explanation: "Posesivo de 'They' → 'their'." },
+                { type: "fill", prompt: "Paula has got ___ (unas) new glasses.", answer: "some", altAnswers: ["two", "her"], explanation: "Como 'glasses' es plural, no lleva 'a/an'; usamos 'some' (o 'her')." }
+              ]
+            },
+            {
+              id: "ex_m2_f3c",
+              title: "Nivel Difícil — Ejercicio 3: Construcción de frases",
+              instruction: "Escribe la frase completa en inglés.",
+              items: [
+                { type: "fill", prompt: "Ordena: got / hasn't / laptop / He / a → ___", answer: "He hasn't got a laptop.", altAnswers: ["He hasn't got a laptop"], explanation: "Sujeto + hasn't got + objeto." },
+                { type: "fill", prompt: "Traduce: Los auriculares de mi primo → ___", answer: "My cousin's headphones", altAnswers: ["my cousin's headphones"], explanation: "Poseedor ('My cousin') + 's + objeto ('headphones')." },
+                { type: "fill", prompt: "Pasa a pregunta: 'They have got curly hair.' → ___", answer: "Have they got curly hair?", altAnswers: ["Have they got curly hair"], explanation: "Invertimos 'Have' y el sujeto 'they'." },
+                { type: "fill", prompt: "Traduce: Esas gafas son divertidas → ___", answer: "Those glasses are funny.", altAnswers: ["Those glasses are funny"], explanation: "'Those' (esas, lejos plural) + glasses + are funny." },
+                { type: "fill", prompt: "Ordena: very / is / aunt / My / clever → ___", answer: "My aunt is very clever.", altAnswers: ["My aunt is very clever"], explanation: "Sujeto + verbo to be + adverbio + adjetivo." }
               ]
             }
           ]
@@ -1108,60 +1213,114 @@
           level1: [
             {
               id: "ex_m3_f1a",
-              title: "Nivel 1 (Básico) — Casa y ciudad",
+              title: "Nivel Fácil — Ejercicio 1: There is / There are y la casa",
               instruction: "Selecciona la opción correcta.",
               items: [
                 { type: "mcq", prompt: "There ___ a canteen at my school.", options: ["is", "are", "am"], answer: "is", explanation: "'A canteen' es singular → 'is'." },
-                { type: "mcq", prompt: "We watch TV in the ___.", options: ["living room", "bathroom", "bus stop"], answer: "living room", explanation: "'Living room' es el salón." }
+                { type: "mcq", prompt: "We watch TV in the ___.", options: ["living room", "bathroom", "bus stop"], answer: "living room", explanation: "'Living room' es el salón." },
+                { type: "mcq", prompt: "There ___ two beds in my bedroom.", options: ["is", "are", "am"], answer: "are", explanation: "'Two beds' es plural → 'are'." },
+                { type: "mcq", prompt: "I keep my clothes in the ___.", options: ["wardrobe", "mirror", "garden"], answer: "wardrobe", explanation: "'Wardrobe' es el armario." },
+                { type: "mcq", prompt: "We cook dinner in the ___.", options: ["kitchen", "bedroom", "gym"], answer: "kitchen", explanation: "'Kitchen' es la cocina." }
               ]
             },
             {
               id: "ex_m3_f1b",
-              title: "Nivel 1 (Básico) — Ubicación",
-              instruction: "Elige la preposición correcta.",
+              title: "Nivel Fácil — Ejercicio 2: Preposiciones de lugar y some / any",
+              instruction: "Elige la preposición o cuantificador correcto.",
               items: [
-                { type: "mcq", prompt: "The lamp is ___ the desk (encima de).", options: ["on", "under", "between"], answer: "on", explanation: "'On' indica contacto encima de una superficie." },
-                { type: "mcq", prompt: "There are ___ trees in the garden.", options: ["any", "some", "a"], answer: "some", explanation: "Afirmativa plural → 'some'." }
+                { type: "mcq", prompt: "The lamp is ___ the desk (encima de).", options: ["on", "under", "between"], answer: "on", explanation: "'On' indica encima de una superficie." },
+                { type: "mcq", prompt: "There are ___ trees in the garden.", options: ["any", "some", "a"], answer: "some", explanation: "Afirmativa plural → 'some'." },
+                { type: "mcq", prompt: "My shoes are ___ the bed (debajo de).", options: ["under", "on", "opposite"], answer: "under", explanation: "'Under' significa debajo de." },
+                { type: "mcq", prompt: "There aren't ___ cinemas in my neighbourhood.", options: ["some", "any", "a"], answer: "any", explanation: "Negativa plural → 'any'." },
+                { type: "mcq", prompt: "The chair is ___ the desk (al lado de).", options: ["between", "next to", "in"], answer: "next to", explanation: "'Next to' significa al lado de." }
+              ]
+            },
+            {
+              id: "ex_m3_f1c",
+              title: "Nivel Fácil — Ejercicio 3: Lugares de la ciudad y el instituto",
+              instruction: "Selecciona el lugar correcto.",
+              items: [
+                { type: "mcq", prompt: "You can borrow books in the ___.", options: ["library", "supermarket", "bus stop"], answer: "library", explanation: "'Library' es la biblioteca." },
+                { type: "mcq", prompt: "We do PE inside the ___ when it rains.", options: ["gym", "kitchen", "bedroom"], answer: "gym", explanation: "'Gym' es el gimnasio." },
+                { type: "mcq", prompt: "My parents buy food at the ___.", options: ["supermarket", "cinema", "shelf"], answer: "supermarket", explanation: "'Supermarket' es el supermercado." },
+                { type: "mcq", prompt: "I put my comics on the ___.", options: ["shelf", "bus stop", "park"], answer: "shelf", explanation: "'Shelf' es estantería." },
+                { type: "mcq", prompt: "We play basketball at the ___.", options: ["sports centre", "bathroom", "mirror"], answer: "sports centre", explanation: "'Sports centre' es el polideportivo." }
               ]
             }
           ],
           level2: [
             {
               id: "ex_m3_f2a",
-              title: "Nivel 2 (Intermedio) — Huecos",
-              instruction: "Completa las frases.",
+              title: "Nivel Medio — Ejercicio 1: Preguntas y preposiciones",
+              instruction: "Escribe la palabra que falta.",
               items: [
                 { type: "fill", prompt: "___ there a gym in your school? — Yes, there is.", answer: "Is", explanation: "Pregunta en singular → 'Is there'." },
-                { type: "fill", prompt: "The supermarket is ___ (enfrente de) the park.", answer: "opposite", explanation: "'Opposite' significa enfrente de." }
+                { type: "fill", prompt: "The supermarket is ___ (enfrente de) the park.", answer: "opposite", explanation: "'Opposite' significa enfrente de." },
+                { type: "fill", prompt: "___ there any bus stops near your house?", answer: "Are", explanation: "Pregunta en plural → 'Are there'." },
+                { type: "fill", prompt: "The mirror is ___ (detrás de) the door.", answer: "behind", explanation: "'Behind' significa detrás de." },
+                { type: "fill", prompt: "There ___ (no hay, singular) a cinema in my town.", answer: "isn't", altAnswers: ["is not"], explanation: "Negativa en singular → 'There isn't'." }
               ]
             },
             {
               id: "ex_m3_f2b",
-              title: "Nivel 2 (Intermedio) — Vocabulario",
-              instruction: "Escribe la palabra adecuada.",
+              title: "Nivel Medio — Ejercicio 2: Vocabulario del barrio y la casa",
+              instruction: "Escribe la palabra adecuada en inglés.",
               items: [
                 { type: "fill", prompt: "Polideportivo en inglés: sports ___", answer: "centre", altAnswers: ["center"], explanation: "'Sports centre' (o 'center') significa polideportivo." },
-                { type: "fill", prompt: "There ___ (no hay, plural) any cinemas near here.", answer: "aren't", altAnswers: ["are not"], explanation: "Negativa plural → 'aren't'." }
+                { type: "fill", prompt: "There ___ (no hay, plural) any cinemas near here.", answer: "aren't", altAnswers: ["are not"], explanation: "Negativa plural → 'aren't'." },
+                { type: "fill", prompt: "Barrio en inglés (empieza por n): ___", answer: "neighbourhood", altAnswers: ["neighborhood"], explanation: "'Neighbourhood' significa barrio." },
+                { type: "fill", prompt: "Comedor / cafetería escolar en inglés: ___", answer: "canteen", explanation: "'Canteen' es el comedor/cafetería del instituto." },
+                { type: "fill", prompt: "Estantería en inglés: ___", answer: "shelf", explanation: "'Shelf' significa estantería." }
+              ]
+            },
+            {
+              id: "ex_m3_f2c",
+              title: "Nivel Medio — Ejercicio 3: Describir una habitación",
+              instruction: "Completa con there is / there are / some / any / preposición.",
+              items: [
+                { type: "fill", prompt: "In my bedroom, ___ a bed and a wardrobe.", answer: "there is", altAnswers: ["there's"], explanation: "El primer elemento ('a bed') es singular → 'there is'." },
+                { type: "fill", prompt: "There are ___ (algunos) posters on the wall.", answer: "some", explanation: "Afirmativa plural → 'some'." },
+                { type: "fill", prompt: "The desk is ___ (entre) the bed and the window.", answer: "between", explanation: "'Between' significa entre dos cosas." },
+                { type: "fill", prompt: "Are there ___ chairs in the living room?", answer: "any", explanation: "Pregunta en plural → 'any'." },
+                { type: "fill", prompt: "My books are ___ (dentro de) my backpack.", answer: "in", explanation: "'In' significa dentro de." }
               ]
             }
           ],
           level3: [
             {
               id: "ex_m3_f3a",
-              title: "Nivel 3 (Avanzado) — Corrige el error",
+              title: "Nivel Difícil — Ejercicio 1: Detecta y corrige el error",
               instruction: "Corrige el error en cada frase.",
               items: [
                 { type: "fill", prompt: "Error: 'There are any books on the shelf.' → Palabra correcta:", answer: "some", explanation: "En afirmativa plural se usa 'some', no 'any'." },
-                { type: "fill", prompt: "Error: 'Have a big garden behind the house.' → Forma correcta (2 palabras):", answer: "There is", explanation: "Para expresar existencia ('hay') usamos 'There is'." }
+                { type: "fill", prompt: "Error: 'Have a big garden behind the house.' → Forma correcta (2 palabras):", answer: "There is", explanation: "Para expresar existencia ('hay') usamos 'There is', nunca 'Have'." },
+                { type: "fill", prompt: "Error: 'There is three chairs in the kitchen.' → Verbo correcto:", answer: "are", explanation: "'Three chairs' es plural → 'There are'." },
+                { type: "fill", prompt: "Error: 'Is there some library in your town?' → Artículo correcto:", answer: "a", explanation: "'Library' es singular contable → 'Is there a library...?'" },
+                { type: "fill", prompt: "Error: 'There aren't some mirrors in the gym.' → Palabra correcta:", answer: "any", explanation: "En negativa plural usamos 'any'." }
               ]
             },
             {
               id: "ex_m3_f3b",
-              title: "Nivel 3 (Avanzado) — Cloze",
-              instruction: "Completa el texto.",
+              title: "Nivel Difícil — Ejercicio 2: Cloze integrador (Módulos 1–3)",
+              instruction: "Completa el texto sin opciones cerradas.",
               items: [
-                { type: "fill", prompt: "My bed is ___ (entre) the wardrobe and the desk.", answer: "between", explanation: "'Between' significa entre dos cosas." },
-                { type: "fill", prompt: "Is there ___ library in your neighbourhood?", answer: "a", explanation: "Singular contable empezando por consonante → 'a'." }
+                { type: "fill", prompt: "My bed is ___ (entre) the wardrobe and the desk.", answer: "between", explanation: "'Between' significa entre dos elementos." },
+                { type: "fill", prompt: "Is there ___ library in your neighbourhood?", answer: "a", explanation: "Singular contable empezando por consonante → 'a'." },
+                { type: "fill", prompt: "My house ___ (tiene) got a small garden behind it.", answer: "has", explanation: "'My house' ('It') usa 'has got' (repaso Módulo 2)." },
+                { type: "fill", prompt: "___ (Hay, plural) two parks opposite my school.", answer: "There are", explanation: "Existencia en plural → 'There are'." },
+                { type: "fill", prompt: "The bus stop is ___ (al lado de) the supermarket.", answer: "next to", explanation: "'Next to' significa al lado de." }
+              ]
+            },
+            {
+              id: "ex_m3_f3c",
+              title: "Nivel Difícil — Ejercicio 3: Construcción y transformación",
+              instruction: "Escribe la frase completa en inglés.",
+              items: [
+                { type: "fill", prompt: "Pasa a negativa: 'There are some parks.' → ___", answer: "There aren't any parks.", altAnswers: ["There aren't any parks", "There are not any parks", "There are not any parks."], explanation: "Cambiamos 'are' por 'aren't' y 'some' por 'any'." },
+                { type: "fill", prompt: "Pasa a pregunta: 'There is a canteen.' → ___", answer: "Is there a canteen?", altAnswers: ["Is there a canteen"], explanation: "Invertimos 'Is' y 'there'." },
+                { type: "fill", prompt: "Traduce: No hay cine en mi barrio. → ___", answer: "There isn't a cinema in my neighbourhood.", altAnswers: ["There isn't a cinema in my neighbourhood", "There is not a cinema in my neighbourhood", "There isn't a cinema in my neighborhood"], explanation: "'There isn't a cinema in my neighbourhood.'" },
+                { type: "fill", prompt: "Ordena: under / is / bed / the / backpack / My → ___", answer: "My backpack is under the bed.", altAnswers: ["My backpack is under the bed"], explanation: "Sujeto + verbo + preposición + lugar." },
+                { type: "fill", prompt: "Traduce: ¿Hay algunas sillas en la cocina? → ___", answer: "Are there any chairs in the kitchen?", altAnswers: ["Are there any chairs in the kitchen"], explanation: "Pregunta en plural con 'any'." }
               ]
             }
           ]
@@ -1338,60 +1497,114 @@
           level1: [
             {
               id: "ex_m4_f1a",
-              title: "Nivel 1 (Básico) — Present Simple y rutinas",
+              title: "Nivel Fácil — Ejercicio 1: Present Simple y rutinas",
               instruction: "Selecciona la opción correcta.",
               items: [
                 { type: "mcq", prompt: "She ___ football on Tuesdays.", options: ["play", "plays", "playing"], answer: "plays", explanation: "3.ª persona singular afirmativa añade -s." },
-                { type: "mcq", prompt: "We have PE ___ Monday.", options: ["in", "at", "on"], answer: "on", explanation: "Días de la semana siempre con 'on'." }
+                { type: "mcq", prompt: "We have PE ___ Monday.", options: ["in", "at", "on"], answer: "on", explanation: "Días de la semana siempre con 'on'." },
+                { type: "mcq", prompt: "I ___ up at 7:30 on school days.", options: ["get", "gets", "getting"], answer: "get", explanation: "Con 'I' el verbo no lleva -s." },
+                { type: "mcq", prompt: "He ___ like Maths.", options: ["don't", "doesn't", "isn't"], answer: "doesn't", explanation: "Negativa de Present Simple con 'He' → 'doesn't'." },
+                { type: "mcq", prompt: "My friends ___ video games after school.", options: ["play", "plays", "playing"], answer: "play", explanation: "'My friends' ('They') no añade -s." }
               ]
             },
             {
               id: "ex_m4_f1b",
-              title: "Nivel 1 (Básico) — Gustos",
+              title: "Nivel Fácil — Ejercicio 2: Gustos (+ -ing) y preposiciones",
               instruction: "Elige la opción correcta.",
               items: [
                 { type: "mcq", prompt: "They love ___ comics.", options: ["read", "reading", "reads"], answer: "reading", explanation: "'Love' + verbo en -ing." },
-                { type: "mcq", prompt: "I ___ to bed at 10 o'clock.", options: ["go", "do", "have"], answer: "go", explanation: "La expresión es 'go to bed'." }
+                { type: "mcq", prompt: "I ___ to bed at 10 o'clock.", options: ["go", "do", "have"], answer: "go", explanation: "La colocación correcta es 'go to bed'." },
+                { type: "mcq", prompt: "School starts ___ 8:15.", options: ["at", "in", "on"], answer: "at", explanation: "Horas exactas siempre con 'at'." },
+                { type: "mcq", prompt: "She hates ___ homework on Friday.", options: ["do", "does", "doing"], answer: "doing", explanation: "'Hate' + verbo en -ing." },
+                { type: "mcq", prompt: "I study Science ___ the afternoon.", options: ["at", "on", "in"], answer: "in", explanation: "Partes del día ('the morning / afternoon') llevan 'in'." }
+              ]
+            },
+            {
+              id: "ex_m4_f1c",
+              title: "Nivel Fácil — Ejercicio 3: Asignaturas, horas y colocaciones",
+              instruction: "Elige el vocabulario correcto.",
+              items: [
+                { type: "mcq", prompt: "We ___ lunch at half past two.", options: ["have", "do", "play"], answer: "have", explanation: "Con las comidas usamos 'have': have lunch." },
+                { type: "mcq", prompt: "In ___ class, we learn about the past.", options: ["History", "PE", "Maths"], answer: "History", explanation: "'History' es Historia." },
+                { type: "mcq", prompt: "I ___ swimming on Wednesdays.", options: ["play", "do", "go"], answer: "go", explanation: "Con deportes en -ing usamos 'go': go swimming." },
+                { type: "mcq", prompt: "At the weekend, I ___ out with friends.", options: ["hang", "wake", "get"], answer: "hang", explanation: "'Hang out with friends' = pasar el rato con amigos." },
+                { type: "mcq", prompt: "In ___ class, we paint and draw.", options: ["Art", "Science", "Maths"], answer: "Art", explanation: "'Art' es Plástica / Arte." }
               ]
             }
           ],
           level2: [
             {
               id: "ex_m4_f2a",
-              title: "Nivel 2 (Intermedio) — Huecos",
-              instruction: "Escribe la palabra que falta.",
+              title: "Nivel Medio — Ejercicio 1: Preguntas y negativas en Present Simple",
+              instruction: "Escribe la forma correcta en cada hueco.",
               items: [
                 { type: "fill", prompt: "___ you like History? — Yes, I do.", answer: "Do", explanation: "Pregunta en Present Simple con 'you' → 'Do'." },
-                { type: "fill", prompt: "He ___ (no estudia) on Sundays.", answer: "doesn't study", altAnswers: ["does not study"], explanation: "Negativa 3.ª persona → 'doesn't' + infinitivo." }
+                { type: "fill", prompt: "He ___ (no estudia) on Sundays.", answer: "doesn't study", altAnswers: ["does not study"], explanation: "Negativa 3.ª persona → 'doesn't' + infinitivo." },
+                { type: "fill", prompt: "___ your sister play football?", answer: "Does", explanation: "'Your sister' ('She') pregunta con 'Does'." },
+                { type: "fill", prompt: "We ___ (no tenemos) Art on Tuesday.", answer: "don't have", altAnswers: ["do not have"], explanation: "Negativa con 'We' → 'don't have'." },
+                { type: "fill", prompt: "My brother ___ (watch) TV at night.", answer: "watches", explanation: "Verbo acabado en -ch en 3.ª persona añade -es: 'watches'." }
               ]
             },
             {
               id: "ex_m4_f2b",
-              title: "Nivel 2 (Intermedio) — Adverbios y horas",
-              instruction: "Completa.",
+              title: "Nivel Medio — Ejercicio 2: Adverbios de frecuencia y horas",
+              instruction: "Completa con la palabra adecuada.",
               items: [
                 { type: "fill", prompt: "Son las 9:00 → It is nine ___.", answer: "o'clock", explanation: "'O'clock' significa en punto." },
-                { type: "fill", prompt: "She ___ (nunca) wakes up late.", answer: "never", explanation: "'Never' significa nunca y va antes del verbo." }
+                { type: "fill", prompt: "She ___ (nunca) wakes up late.", answer: "never", explanation: "'Never' significa nunca y va delante del verbo." },
+                { type: "fill", prompt: "Son las 7:30 → It is ___ seven.", answer: "half past", explanation: "'Half past seven' = las siete y media." },
+                { type: "fill", prompt: "I ___ (siempre) have breakfast at 7:45.", answer: "always", explanation: "'Always' significa siempre." },
+                { type: "fill", prompt: "They ___ (a menudo) hang out in the park.", answer: "often", explanation: "'Often' significa a menudo." }
+              ]
+            },
+            {
+              id: "ex_m4_f2c",
+              title: "Nivel Medio — Ejercicio 3: Rutina completa en contexto",
+              instruction: "Completa cada frase con el verbo o expresión en inglés.",
+              items: [
+                { type: "fill", prompt: "I ___ (me despierto) at 7:00 every morning.", answer: "wake up", explanation: "'Wake up' significa despertarse." },
+                { type: "fill", prompt: "She ___ (hace) her homework in the afternoon.", answer: "does", explanation: "3.ª persona de 'do' es 'does'." },
+                { type: "fill", prompt: "We love ___ (play) video games at the weekend.", answer: "playing", explanation: "Después de 'love' añadimos -ing." },
+                { type: "fill", prompt: "He ___ (va) to school by bus.", answer: "goes", explanation: "3.ª persona de 'go' es 'goes'." },
+                { type: "fill", prompt: "My family has ___ (cena) at 9 o'clock.", answer: "dinner", explanation: "'Have dinner' significa cenar." }
               ]
             }
           ],
           level3: [
             {
               id: "ex_m4_f3a",
-              title: "Nivel 3 (Avanzado) — Corrige el error",
-              instruction: "Escribe la forma correcta.",
+              title: "Nivel Difícil — Ejercicio 1: Detecta y corrige el error",
+              instruction: "Escribe la palabra correcta que corrige cada error.",
               items: [
                 { type: "fill", prompt: "Error: 'Does she plays tennis?' → Verbo correcto:", answer: "play", explanation: "Cuando ya está 'Does', el verbo principal no lleva -s." },
-                { type: "fill", prompt: "Error: 'I go to school on 8:15.' → Preposición correcta:", answer: "at", explanation: "Las horas siempre llevan 'at'." }
+                { type: "fill", prompt: "Error: 'I go to school on 8:15.' → Preposición correcta:", answer: "at", explanation: "Las horas siempre llevan 'at'." },
+                { type: "fill", prompt: "Error: 'He doesn't studies Maths on Friday.' → Verbo correcto:", answer: "study", explanation: "Después de 'doesn't', el verbo va en infinitivo: 'study'." },
+                { type: "fill", prompt: "Error: 'We like read comics.' → Forma correcta del verbo:", answer: "reading", explanation: "Después de 'like' usamos verbo en -ing: 'reading'." },
+                { type: "fill", prompt: "Error: 'She never is late for class.' → Orden correcto (2 palabras):", answer: "is never", explanation: "Con el verbo 'to be', el adverbio de frecuencia va detrás: 'is never'." }
               ]
             },
             {
               id: "ex_m4_f3b",
-              title: "Nivel 3 (Avanzado) — Integración",
-              instruction: "Completa el diálogo.",
+              title: "Nivel Difícil — Ejercicio 2: Cloze integrador",
+              instruction: "Completa el texto sobre rutinas sin opciones cerradas.",
               items: [
                 { type: "fill", prompt: "A: Do you like ___ (swim)? B: Yes, I go swimming on Fridays.", answer: "swimming", explanation: "'Swim' dobla la 'm' al añadir -ing: 'swimming'." },
-                { type: "fill", prompt: "My brother always ___ (do) his homework before dinner.", answer: "does", explanation: "3.ª persona de 'do' es 'does'." }
+                { type: "fill", prompt: "My brother always ___ (do) his homework before dinner.", answer: "does", explanation: "3.ª persona de 'do' es 'does'." },
+                { type: "fill", prompt: "We never go to school ___ the weekend.", answer: "at", explanation: "La expresión estándar es 'at the weekend'." },
+                { type: "fill", prompt: "She ___ (have) breakfast at half past seven.", answer: "has", explanation: "3.ª persona de 'have' es 'has'." },
+                { type: "fill", prompt: "___ your parents work in the morning?", answer: "Do", explanation: "'Your parents' es plural ('They') → 'Do'." }
+              ]
+            },
+            {
+              id: "ex_m4_f3c",
+              title: "Nivel Difícil — Ejercicio 3: Construcción y transformación",
+              instruction: "Escribe la frase completa en inglés.",
+              items: [
+                { type: "fill", prompt: "Ordena: usually / I / at / get up / 7:30 → ___", answer: "I usually get up at 7:30.", altAnswers: ["I usually get up at 7:30"], explanation: "Sujeto + adverbio de frecuencia + verbo + hora." },
+                { type: "fill", prompt: "Pasa a negativa: 'He likes History.' → ___", answer: "He doesn't like History.", altAnswers: ["He doesn't like History", "He does not like History", "He does not like History."], explanation: "Usamos 'doesn't' y quitamos la -s a 'like'." },
+                { type: "fill", prompt: "Pasa a pregunta: 'She goes to bed at 10.' → ___", answer: "Does she go to bed at 10?", altAnswers: ["Does she go to bed at 10"], explanation: "'Does' + sujeto + infinitivo ('go')." },
+                { type: "fill", prompt: "Traduce: Me encanta jugar al fútbol. → ___", answer: "I love playing football.", altAnswers: ["I love playing football"], explanation: "'I love' + verbo en -ing ('playing')." },
+                { type: "fill", prompt: "Ordena: never / is / late / Lucas → ___", answer: "Lucas is never late.", altAnswers: ["Lucas is never late"], explanation: "El adverbio 'never' va detrás del verbo 'is'." }
               ]
             }
           ]
@@ -1568,60 +1781,114 @@
           level1: [
             {
               id: "ex_m5_f1a",
-              title: "Nivel 1 (Básico) — Habilidades y ropa",
+              title: "Nivel Fácil — Ejercicio 1: Can / can't y habilidades",
               instruction: "Selecciona la opción correcta.",
               items: [
-                { type: "mcq", prompt: "Look! They ___ football now.", options: ["play", "are playing", "is playing"], answer: "are playing", explanation: "'They' + 'are' + verbo en -ing." },
-                { type: "mcq", prompt: "She ___ speak two languages.", options: ["can", "cans", "is can"], answer: "can", explanation: "'Can' no cambia en 3.ª persona." }
+                { type: "mcq", prompt: "She ___ speak two languages.", options: ["can", "cans", "is can"], answer: "can", explanation: "'Can' es invariable en todas las personas." },
+                { type: "mcq", prompt: "I ___ ride a bike very well.", options: ["can", "can to", "am can"], answer: "can", explanation: "Después de 'can' nunca va 'to'." },
+                { type: "mcq", prompt: "Sorry, my brother ___ cook pasta.", options: ["can't", "don't can", "isn't can"], answer: "can't", explanation: "Negativa de 'can' → 'can't'." },
+                { type: "mcq", prompt: "___ I go to the bathroom, please?", options: ["Do", "Can", "Am"], answer: "Can", explanation: "'Can I...?' sirve para pedir permiso." },
+                { type: "mcq", prompt: "Marta can ___ amazing comics.", options: ["draw", "draws", "drawing"], answer: "draw", explanation: "Tras 'can' siempre va el infinitivo." }
               ]
             },
             {
               id: "ex_m5_f1b",
-              title: "Nivel 1 (Básico) — Tiempo y prendas",
-              instruction: "Elige la palabra correcta.",
+              title: "Nivel Fácil — Ejercicio 2: Present Continuous ahora mismo",
+              instruction: "Elige la forma correcta.",
+              items: [
+                { type: "mcq", prompt: "Look! They ___ football now.", options: ["play", "are playing", "is playing"], answer: "are playing", explanation: "'They' + 'are' + verbo en -ing." },
+                { type: "mcq", prompt: "I ___ wearing a warm hoodie today.", options: ["am", "is", "are"], answer: "am", explanation: "Con 'I' usamos 'am'." },
+                { type: "mcq", prompt: "Listen! She ___ singing in her room.", options: ["am", "is", "are"], answer: "is", explanation: "Con 'She' usamos 'is'." },
+                { type: "mcq", prompt: "We ___ studying English at the moment.", options: ["am", "is", "are"], answer: "are", explanation: "Con 'We' usamos 'are'." },
+                { type: "mcq", prompt: "It ___ raining right now.", options: ["is", "are", "am"], answer: "is", explanation: "Con 'It' usamos 'is'." }
+              ]
+            },
+            {
+              id: "ex_m5_f1c",
+              title: "Nivel Fácil — Ejercicio 3: Ropa y tiempo atmosférico",
+              instruction: "Elige la palabra adecuada.",
               items: [
                 { type: "mcq", prompt: "In winter it is often ___.", options: ["snowy", "hot", "T-shirt"], answer: "snowy", explanation: "'Snowy' significa nevado." },
-                { type: "mcq", prompt: "He is wearing a ___ on his head.", options: ["cap", "jeans", "trainers"], answer: "cap", explanation: "'Cap' significa gorra." }
+                { type: "mcq", prompt: "He is wearing a ___ on his head.", options: ["cap", "jeans", "trainers"], answer: "cap", explanation: "'Cap' significa gorra." },
+                { type: "mcq", prompt: "It is 35°C today! It is very ___.", options: ["cold", "hot", "snowy"], answer: "hot", explanation: "'Hot' significa caluroso." },
+                { type: "mcq", prompt: "I wear ___ when I run in the park.", options: ["trainers", "coat", "windy"], answer: "trainers", explanation: "'Trainers' son zapatillas deportivas." },
+                { type: "mcq", prompt: "Take your ___ because it is cold outside.", options: ["coat", "sunny", "swim"], answer: "coat", explanation: "'Coat' significa abrigo." }
               ]
             }
           ],
           level2: [
             {
               id: "ex_m5_f2a",
-              title: "Nivel 2 (Intermedio) — Huecos",
-              instruction: "Escribe la forma correcta.",
+              title: "Nivel Medio — Ejercicio 1: Ortografía de -ing y preguntas",
+              instruction: "Escribe la forma correcta en cada hueco.",
               items: [
                 { type: "fill", prompt: "___ (Are/Is) you wearing a jacket today?", answer: "Are", explanation: "Con 'you' usamos 'Are'." },
-                { type: "fill", prompt: "She isn't ___ (swim) at the moment.", answer: "swimming", explanation: "'Swim' dobla la 'm': 'swimming'." }
+                { type: "fill", prompt: "She isn't ___ (swim) at the moment.", answer: "swimming", explanation: "'Swim' dobla la 'm': 'swimming'." },
+                { type: "fill", prompt: "They are ___ (dance) in the living room.", answer: "dancing", explanation: "'Dance' pierde la -e final: 'dancing'." },
+                { type: "fill", prompt: "He is ___ (run) very fast in PE.", answer: "running", explanation: "'Run' dobla la 'n': 'running'." },
+                { type: "fill", prompt: "What ___ (is/are) your sister cooking?", answer: "is", explanation: "'Your sister' ('She') usa 'is'." }
               ]
             },
             {
               id: "ex_m5_f2b",
-              title: "Nivel 2 (Intermedio) — Contraste",
-              instruction: "Completa eligiendo el tiempo adecuado.",
+              title: "Nivel Medio — Ejercicio 2: Contraste Present Simple vs. Continuous",
+              instruction: "Elige el tiempo correcto según la pista temporal.",
               items: [
                 { type: "mcq", prompt: "Every Saturday, I ___ my bike.", options: ["ride", "am riding"], answer: "ride", explanation: "'Every Saturday' indica rutina → Present Simple." },
-                { type: "mcq", prompt: "Listen! Someone ___ in the gym right now.", options: ["dances", "is dancing"], answer: "is dancing", explanation: "'Listen!' y 'right now' → Present Continuous." }
+                { type: "mcq", prompt: "Listen! Someone ___ in the gym right now.", options: ["dances", "is dancing"], answer: "is dancing", explanation: "'Listen!' y 'right now' → Present Continuous." },
+                { type: "mcq", prompt: "She usually ___ jeans to school.", options: ["wears", "is wearing"], answer: "wears", explanation: "'Usually' indica hábito → Present Simple." },
+                { type: "mcq", prompt: "Today, we ___ a warm coat because it is snowy.", options: ["wear", "are wearing"], answer: "are wearing", explanation: "'Today' indica situación actual → Present Continuous." },
+                { type: "mcq", prompt: "He never ___ dinner on weekdays.", options: ["cooks", "is cooking"], answer: "cooks", explanation: "'Never' indica frecuencia habitual → Present Simple." }
+              ]
+            },
+            {
+              id: "ex_m5_f2c",
+              title: "Nivel Medio — Ejercicio 3: Ropa, tiempo y habilidades",
+              instruction: "Escribe en inglés la palabra indicada.",
+              items: [
+                { type: "fill", prompt: "Sudadera con capucha en inglés: ___", answer: "hoodie", explanation: "'Hoodie' significa sudadera con capucha." },
+                { type: "fill", prompt: "Vaqueros en inglés: ___", answer: "jeans", explanation: "'Jeans' significa pantalones vaqueros." },
+                { type: "fill", prompt: "It is very ___ (ventoso) today in Zaragoza!", answer: "windy", explanation: "'Windy' significa ventoso." },
+                { type: "fill", prompt: "Can you ___ (hablar) English?", answer: "speak", explanation: "'Speak English' = hablar inglés." },
+                { type: "fill", prompt: "Take an umbrella; it is ___ (lluvioso).", answer: "rainy", explanation: "'Rainy' significa lluvioso." }
               ]
             }
           ],
           level3: [
             {
               id: "ex_m5_f3a",
-              title: "Nivel 3 (Avanzado) — Corrige el error",
-              instruction: "Escribe la corrección.",
+              title: "Nivel Difícil — Ejercicio 1: Detecta y corrige el error",
+              instruction: "Escribe la forma correcta que corrige cada error.",
               items: [
-                { type: "fill", prompt: "Error: 'He can to cook pizza.' → Quita el sobrante y escribe los dos verbos:", answer: "can cook", explanation: "Después de 'can' nunca va 'to'." },
-                { type: "fill", prompt: "Error: 'I wearing a hoodie now.' → Falta el auxiliar:", answer: "am wearing", explanation: "El Present Continuous siempre necesita 'am/is/are'." }
+                { type: "fill", prompt: "Error: 'He can to cook pizza.' → Escribe los dos verbos correctos:", answer: "can cook", explanation: "Después de 'can' nunca va 'to'." },
+                { type: "fill", prompt: "Error: 'I wearing a hoodie now.' → Falta el auxiliar (2 palabras):", answer: "am wearing", explanation: "El Present Continuous siempre necesita 'am/is/are'." },
+                { type: "fill", prompt: "Error: 'She cans swim very fast.' → Modal correcto:", answer: "can", explanation: "'Can' nunca lleva -s." },
+                { type: "fill", prompt: "Error: 'Look! It rains at the moment.' → Forma correcta (2 palabras):", answer: "is raining", explanation: "'Look!' y 'at the moment' exigen Present Continuous." },
+                { type: "fill", prompt: "Error: 'They are danceing now.' → Ortografía correcta:", answer: "dancing", explanation: "Se quita la 'e' antes de añadir -ing: 'dancing'." }
               ]
             },
             {
               id: "ex_m5_f3b",
-              title: "Nivel 3 (Avanzado) — Integración",
-              instruction: "Completa el texto.",
+              title: "Nivel Difícil — Ejercicio 2: Cloze integrador",
+              instruction: "Completa el texto sin pistas cerradas.",
               items: [
                 { type: "fill", prompt: "It is ___ (nublado) today, so take a jacket.", answer: "cloudy", explanation: "'Cloudy' significa nublado." },
-                { type: "fill", prompt: "My friends ___ (no están) studying right now; they are chatting.", answer: "aren't", altAnswers: ["are not"], explanation: "Negativa plural en Present Continuous → 'aren't'." }
+                { type: "fill", prompt: "My friends ___ (no están) studying right now; they are chatting.", answer: "aren't", altAnswers: ["are not"], explanation: "Negativa plural en Present Continuous → 'aren't'." },
+                { type: "fill", prompt: "Can your cousin ___ a bike?", answer: "ride", explanation: "Colocación: 'ride a bike'." },
+                { type: "fill", prompt: "I usually wear trainers, ___ today I am wearing boots.", answer: "but", explanation: "Contraste entre dos ideas → 'but' (pero)." },
+                { type: "fill", prompt: "Is he ___ (draw) a comic at the moment?", answer: "drawing", explanation: "Pregunta en Present Continuous → 'Is he drawing...?'" }
+              ]
+            },
+            {
+              id: "ex_m5_f3c",
+              title: "Nivel Difícil — Ejercicio 3: Construcción y transformación",
+              instruction: "Escribe la frase completa en inglés.",
+              items: [
+                { type: "fill", prompt: "Pasa a negativa: 'She is wearing a cap.' → ___", answer: "She isn't wearing a cap.", altAnswers: ["She isn't wearing a cap", "She is not wearing a cap", "She is not wearing a cap."], explanation: "Negativa de 'is' → 'isn't'." },
+                { type: "fill", prompt: "Pasa a pregunta: 'They can speak English.' → ___", answer: "Can they speak English?", altAnswers: ["Can they speak English"], explanation: "Invertimos 'Can' y el sujeto 'they'." },
+                { type: "fill", prompt: "Traduce: Está lloviendo hoy. → ___", answer: "It is raining today.", altAnswers: ["It is raining today", "It's raining today", "It's raining today."], explanation: "En inglés nunca se omite el sujeto 'It' con el tiempo atmosférico." },
+                { type: "fill", prompt: "Ordena: now / cooking / am / I / pasta → ___", answer: "I am cooking pasta now.", altAnswers: ["I am cooking pasta now", "I'm cooking pasta now", "I'm cooking pasta now."], explanation: "Sujeto + am + verbo-ing + complemento + tiempo." },
+                { type: "fill", prompt: "Traduce: No sé esquiar, pero sé nadar. → I can't ski, ___.", answer: "but I can swim", altAnswers: ["but I can swim."], explanation: "'but I can swim'." }
               ]
             }
           ]
@@ -1796,60 +2063,114 @@
           level1: [
             {
               id: "ex_m6_f1a",
-              title: "Nivel 1 (Básico) — Alimentos y cantidades",
+              title: "Nivel Fácil — Ejercicio 1: Some, any y a lot of",
               instruction: "Selecciona la opción correcta.",
               items: [
                 { type: "mcq", prompt: "There isn't ___ milk left.", options: ["some", "any", "many"], answer: "any", explanation: "Negativa con incontable → 'any'." },
-                { type: "mcq", prompt: "I eat ___ salad for lunch.", options: ["a lot of", "many", "a"], answer: "a lot of", explanation: "'A lot of' funciona con incontables en afirmativa." }
+                { type: "mcq", prompt: "I eat ___ salad for lunch.", options: ["a lot of", "many", "a"], answer: "a lot of", explanation: "'A lot of' funciona con incontables en afirmativa." },
+                { type: "mcq", prompt: "There is ___ bread on the table.", options: ["some", "any", "a"], answer: "some", explanation: "'Bread' es incontable en afirmativa → 'some'." },
+                { type: "mcq", prompt: "Are there ___ eggs in the fridge?", options: ["some", "any", "much"], answer: "any", explanation: "Pregunta en plural → 'any'." },
+                { type: "mcq", prompt: "I want ___ apple for a snack.", options: ["a", "an", "some"], answer: "an", explanation: "'Apple' es contable singular y empieza por vocal → 'an'." }
               ]
             },
             {
               id: "ex_m6_f1b",
-              title: "Nivel 1 (Básico) — Envases",
+              title: "Nivel Fácil — Ejercicio 2: Envases e imperativo",
               instruction: "Elige la opción correcta.",
               items: [
                 { type: "mcq", prompt: "A ___ of bread.", options: ["slice", "bottle", "mix"], answer: "slice", explanation: "'A slice of bread' = una rebanada de pan." },
-                { type: "mcq", prompt: "___ the chicken before eating.", options: ["Cook", "Cooks", "Cooking"], answer: "Cook", explanation: "Imperativo en forma base." }
+                { type: "mcq", prompt: "___ the chicken before eating.", options: ["Cook", "Cooks", "Cooking"], answer: "Cook", explanation: "El imperativo usa el verbo en infinitivo." },
+                { type: "mcq", prompt: "Can I have a ___ of water, please?", options: ["bottle", "slice", "packet"], answer: "bottle", explanation: "'A bottle of water' = una botella de agua." },
+                { type: "mcq", prompt: "We need a ___ of pasta.", options: ["packet", "bottle", "slice"], answer: "packet", explanation: "'A packet of pasta' = un paquete de pasta." },
+                { type: "mcq", prompt: "___ add too much sugar!", options: ["Not", "Don't", "Doesn't"], answer: "Don't", explanation: "Imperativo negativo → 'Don't' + verbo." }
+              ]
+            },
+            {
+              id: "ex_m6_f1c",
+              title: "Nivel Fácil — Ejercicio 3: How much / How many y alimentos",
+              instruction: "Elige la opción adecuada.",
+              items: [
+                { type: "mcq", prompt: "___ bananas do you want?", options: ["How much", "How many", "Some"], answer: "How many", explanation: "'Bananas' es contable plural → 'How many'." },
+                { type: "mcq", prompt: "___ orange juice is there?", options: ["How many", "How much", "Any"], answer: "How much", explanation: "'Orange juice' es incontable → 'How much'." },
+                { type: "mcq", prompt: "___ the tomatoes into small pieces.", options: ["Cut", "Cuts", "Cutting"], answer: "Cut", explanation: "'Cut' (corta) en imperativo." },
+                { type: "mcq", prompt: "___ the eggs and the milk together.", options: ["Mix", "Salt", "Cheese"], answer: "Mix", explanation: "'Mix' significa mezclar." },
+                { type: "mcq", prompt: "___ tomatoes are in the salad?", options: ["How much", "How many", "A"], answer: "How many", explanation: "'Tomatoes' es contable plural → 'How many'." }
               ]
             }
           ],
           level2: [
             {
               id: "ex_m6_f2a",
-              title: "Nivel 2 (Intermedio) — Huecos",
+              title: "Nivel Medio — Ejercicio 1: Huecos con much / many / some / any",
               instruction: "Escribe la palabra que falta.",
               items: [
                 { type: "fill", prompt: "How ___ is this bottle of water? — It is €1.50.", answer: "much", explanation: "Para precios siempre preguntamos 'How much'." },
-                { type: "fill", prompt: "How ___ apples do you eat a week?", answer: "many", explanation: "'Apples' es contable plural → 'many'." }
+                { type: "fill", prompt: "How ___ apples do you eat a week?", answer: "many", explanation: "'Apples' es contable plural → 'many'." },
+                { type: "fill", prompt: "We haven't got ___ cheese for the sandwiches.", answer: "any", explanation: "Negativa con incontable → 'any'." },
+                { type: "fill", prompt: "There is ___ rice in the kitchen (afirmativa).", answer: "some", explanation: "Afirmativa con incontable → 'some'." },
+                { type: "fill", prompt: "How ___ sugar do we need for the cake?", answer: "much", explanation: "'Sugar' es incontable → 'much'." }
               ]
             },
             {
               id: "ex_m6_f2b",
-              title: "Nivel 2 (Intermedio) — Receta",
-              instruction: "Completa los pasos.",
+              title: "Nivel Medio — Ejercicio 2: Pasos de receta y vocabulario",
+              instruction: "Completa los huecos en inglés.",
               items: [
                 { type: "fill", prompt: "___ (No) add too much salt!", answer: "Don't", altAnswers: ["Do not"], explanation: "Imperativo negativo → 'Don't'." },
-                { type: "fill", prompt: "We need some ___ (arroz) and chicken.", answer: "rice", explanation: "'Rice' significa arroz." }
+                { type: "fill", prompt: "We need some ___ (arroz) and chicken.", answer: "rice", explanation: "'Rice' significa arroz." },
+                { type: "fill", prompt: "Put a ___ (rebanada/porción) of cheese on the bread.", answer: "slice", explanation: "'A slice of cheese' = una loncha/porción de queso." },
+                { type: "fill", prompt: "I drink ___ (zumo de naranja) for breakfast.", answer: "orange juice", explanation: "'Orange juice' significa zumo de naranja." },
+                { type: "fill", prompt: "First, ___ (corta) the banana.", answer: "cut", explanation: "'Cut' significa cortar." }
+              ]
+            },
+            {
+              id: "ex_m6_f2c",
+              title: "Nivel Medio — Ejercicio 3: Compras en el supermercado",
+              instruction: "Completa el diálogo en la tienda.",
+              items: [
+                { type: "fill", prompt: "A: Have we got ___ (algo de) milk? B: No, buy a bottle!", answer: "any", explanation: "En preguntas usamos 'any'." },
+                { type: "fill", prompt: "I want a ___ (paquete) of pasta, please.", answer: "packet", explanation: "'A packet of pasta'." },
+                { type: "fill", prompt: "There ___ (hay) some salad in the bowl.", answer: "is", explanation: "'Salad' es incontable → verbo en singular ('There is')." },
+                { type: "fill", prompt: "Please don't ___ (olvides = forget) the eggs!", answer: "forget", explanation: "Tras 'don't' el verbo va en infinitivo: 'forget'." },
+                { type: "fill", prompt: "We eat a lot of ___ (pollo) and tomatoes.", answer: "chicken", explanation: "'Chicken' significa pollo." }
               ]
             }
           ],
           level3: [
             {
               id: "ex_m6_f3a",
-              title: "Nivel 3 (Avanzado) — Corrige el error",
-              instruction: "Escribe la corrección.",
+              title: "Nivel Difícil — Ejercicio 1: Detecta y corrige el error",
+              instruction: "Escribe la palabra correcta que corrige cada error.",
               items: [
                 { type: "fill", prompt: "Error: 'How many water do you drink?' → Palabra correcta:", answer: "much", explanation: "'Water' es incontable → 'How much'." },
-                { type: "fill", prompt: "Error: 'There are some breads on the table.' → Sustantivo correcto:", answer: "bread", explanation: "'Bread' es incontable y nunca lleva -s (y usaría 'There is')." }
+                { type: "fill", prompt: "Error: 'There are some breads on the table.' → Sustantivo correcto:", answer: "bread", explanation: "'Bread' es incontable y nunca lleva -s." },
+                { type: "fill", prompt: "Error: 'I want a milk, please.' → Cuantificador correcto:", answer: "some", explanation: "Con incontables no usamos 'a', sino 'some'." },
+                { type: "fill", prompt: "Error: 'No put salt in the juice!' → Auxiliar de imperativo correcto:", answer: "Don't", altAnswers: ["Do not"], explanation: "El imperativo negativo siempre usa 'Don't'." },
+                { type: "fill", prompt: "Error: 'There is three bananas.' → Verbo correcto:", answer: "are", explanation: "'Three bananas' es contable plural → 'There are'." }
               ]
             },
             {
               id: "ex_m6_f3b",
-              title: "Nivel 3 (Avanzado) — Integración",
-              instruction: "Completa.",
+              title: "Nivel Difícil — Ejercicio 2: Cloze integrador",
+              instruction: "Completa el párrafo sin pistas cerradas.",
               items: [
                 { type: "fill", prompt: "Are there ___ tomatoes in the kitchen?", answer: "any", explanation: "Pregunta en plural → 'any'." },
-                { type: "fill", prompt: "Please ___ (mezcla) the eggs and the cheese.", answer: "mix", explanation: "'Mix' significa mezclar." }
+                { type: "fill", prompt: "Please ___ (mezcla) the eggs and the cheese.", answer: "mix", explanation: "'Mix' significa mezclar." },
+                { type: "fill", prompt: "How ___ does this packet of rice cost?", answer: "much", explanation: "Precios siempre con 'How much'." },
+                { type: "fill", prompt: "We have got a ___ of apples in the kitchen.", answer: "lot", explanation: "Expresión 'a lot of'." },
+                { type: "fill", prompt: "There ___ (no hay) any sugar in this tea.", answer: "isn't", altAnswers: ["is not"], explanation: "'Sugar' es incontable → singular negativo ('isn't')." }
+              ]
+            },
+            {
+              id: "ex_m6_f3c",
+              title: "Nivel Difícil — Ejercicio 3: Construcción de frases y recetas",
+              instruction: "Escribe la frase completa en inglés.",
+              items: [
+                { type: "fill", prompt: "Traduce: ¿Cuántos huevos necesitamos? → ___", answer: "How many eggs do we need?", altAnswers: ["How many eggs do we need"], explanation: "'How many' + contable plural + do we need?" },
+                { type: "fill", prompt: "Traduce: No pongas demasiada sal. → ___", answer: "Don't put too much salt.", altAnswers: ["Don't put too much salt", "Do not put too much salt"], explanation: "Imperativo negativo + incontable ('too much salt')." },
+                { type: "fill", prompt: "Ordena: bottle / a / of / want / water / I → ___", answer: "I want a bottle of water.", altAnswers: ["I want a bottle of water"], explanation: "Sujeto + verbo + envase + of + bebida." },
+                { type: "fill", prompt: "Traduce: Hay algo de queso en la nevera. → There is ___ in the fridge.", answer: "some cheese", explanation: "Afirmativa con incontable: 'some cheese'." },
+                { type: "fill", prompt: "Ordena: tomatoes / the / Cut / carefully → ___", answer: "Cut the tomatoes carefully.", altAnswers: ["Cut the tomatoes carefully"], explanation: "Imperativo + objeto + adverbio." }
               ]
             }
           ]
@@ -2026,60 +2347,114 @@
           level1: [
             {
               id: "ex_m7_f1a",
-              title: "Nivel 1 (Básico) — Pasado básico",
+              title: "Nivel Fácil — Ejercicio 1: Was / were y Past Simple",
               instruction: "Elige la opción correcta.",
               items: [
                 { type: "mcq", prompt: "She ___ happy yesterday.", options: ["was", "were", "is"], answer: "was", explanation: "'She' en pasado usa 'was'." },
-                { type: "mcq", prompt: "We ___ pizza last night.", options: ["eat", "ate", "eated"], answer: "ate", explanation: "'Eat' es irregular: 'ate'." }
+                { type: "mcq", prompt: "We ___ pizza last night.", options: ["eat", "ate", "eated"], answer: "ate", explanation: "'Eat' es irregular: 'ate'." },
+                { type: "mcq", prompt: "They ___ at the beach last summer.", options: ["was", "were", "are"], answer: "were", explanation: "'They' en pasado usa 'were'." },
+                { type: "mcq", prompt: "I ___ a cool souvenir in Madrid.", options: ["buy", "bought", "buyed"], answer: "bought", explanation: "'Buy' es irregular: 'bought'." },
+                { type: "mcq", prompt: "We ___ a famous museum on Saturday.", options: ["visit", "visited", "visiting"], answer: "visited", explanation: "'Visit' es regular y añade -ed: 'visited'." }
               ]
             },
             {
               id: "ex_m7_f1b",
-              title: "Nivel 1 (Básico) — Transporte y tiempo",
+              title: "Nivel Fácil — Ejercicio 2: Transporte y marcadores de pasado",
               instruction: "Selecciona la palabra correcta.",
               items: [
                 { type: "mcq", prompt: "Two days ___ I saw my cousin.", options: ["last", "ago", "yesterday"], answer: "ago", explanation: "'Two days ago' = hace dos días." },
-                { type: "mcq", prompt: "They travelled to Paris by ___.", options: ["train", "hotel", "tired"], answer: "train", explanation: "'By train' = en tren." }
+                { type: "mcq", prompt: "They travelled to Paris by ___.", options: ["train", "hotel", "tired"], answer: "train", explanation: "'By train' = en tren." },
+                { type: "mcq", prompt: "___ weekend we went to the mountains.", options: ["Ago", "Last", "Yesterday"], answer: "Last", explanation: "'Last weekend' = el fin de semana pasado." },
+                { type: "mcq", prompt: "We flew to London by ___.", options: ["plane", "bike", "beach"], answer: "plane", explanation: "'By plane' = en avión." },
+                { type: "mcq", prompt: "I stayed in a small ___ near the sea.", options: ["hotel", "bus", "excited"], answer: "hotel", explanation: "'Hotel' es donde te alojas." }
+              ]
+            },
+            {
+              id: "ex_m7_f1c",
+              title: "Nivel Fácil — Ejercicio 3: Estados de ánimo y negativas",
+              instruction: "Elige la opción adecuada.",
+              items: [
+                { type: "mcq", prompt: "After walking all day, I was very ___.", options: ["tired", "museum", "car"], answer: "tired", explanation: "'Tired' significa cansado." },
+                { type: "mcq", prompt: "The holiday was ___; we loved it!", options: ["bored", "amazing", "ago"], answer: "amazing", explanation: "'Amazing' significa increíble." },
+                { type: "mcq", prompt: "I ___ go to school yesterday because it was Sunday.", options: ["wasn't", "didn't", "don't"], answer: "didn't", explanation: "Negativa de verbo normal en pasado → 'didn't'." },
+                { type: "mcq", prompt: "There ___ a lot of people on the beach.", options: ["was", "were", "are"], answer: "were", explanation: "'A lot of people' es plural → 'There were'." },
+                { type: "mcq", prompt: "He wasn't happy; he was ___ at home.", options: ["bored", "amazing", "excited"], answer: "bored", explanation: "'Bored' significa aburrido." }
               ]
             }
           ],
           level2: [
             {
               id: "ex_m7_f2a",
-              title: "Nivel 2 (Intermedio) — Huecos",
-              instruction: "Completa las frases en pasado.",
+              title: "Nivel Medio — Ejercicio 1: Irregulares y preguntas",
+              instruction: "Escribe la forma correcta en pasado.",
               items: [
                 { type: "fill", prompt: "___ you go to the beach last summer?", answer: "Did", explanation: "Pregunta en Past Simple → 'Did'." },
-                { type: "fill", prompt: "Pasado de 'see': I ___ a great film yesterday.", answer: "saw", explanation: "'See' es irregular: 'saw'." }
+                { type: "fill", prompt: "Pasado de 'see': I ___ a great film yesterday.", answer: "saw", explanation: "'See' es irregular: 'saw'." },
+                { type: "fill", prompt: "Pasado de 'go': We ___ to Valencia by train.", answer: "went", explanation: "'Go' es irregular: 'went'." },
+                { type: "fill", prompt: "Pasado de 'have': They ___ an amazing trip!", answer: "had", explanation: "'Have' es irregular: 'had'." },
+                { type: "fill", prompt: "Pasado de 'make': My dad ___ pasta last night.", answer: "made", explanation: "'Make' es irregular: 'made'." }
               ]
             },
             {
               id: "ex_m7_f2b",
-              title: "Nivel 2 (Intermedio) — Negativa y vocabulario",
-              instruction: "Completa.",
+              title: "Nivel Medio — Ejercicio 2: Negativas y respuestas cortas",
+              instruction: "Completa las frases en pasado.",
               items: [
                 { type: "fill", prompt: "They ___ (no estaban) bored at the museum.", answer: "weren't", altAnswers: ["were not"], explanation: "Negativa de 'They were' → 'weren't'." },
-                { type: "fill", prompt: "Pasado de 'have': We ___ a great time!", answer: "had", explanation: "'Have' en pasado es 'had'." }
+                { type: "fill", prompt: "She ___ (no fue) to the cinema yesterday.", answer: "didn't go", altAnswers: ["did not go"], explanation: "Negativa en Past Simple → 'didn't' + infinitivo." },
+                { type: "fill", prompt: "A: Did you enjoy the trip? B: Yes, I ___.", answer: "did", explanation: "Respuesta corta afirmativa en Past Simple → 'Yes, I did'." },
+                { type: "fill", prompt: "I ___ (no estaba) tired after the party.", answer: "wasn't", altAnswers: ["was not"], explanation: "Negativa de 'I was' → 'wasn't'." },
+                { type: "fill", prompt: "There ___ (no había, singular) a pool at the hotel.", answer: "wasn't", altAnswers: ["was not"], explanation: "Negativa singular en pasado → 'There wasn't'." }
+              ]
+            },
+            {
+              id: "ex_m7_f2c",
+              title: "Nivel Medio — Ejercicio 3: Vocabulario de viajes",
+              instruction: "Escribe en inglés la palabra indicada.",
+              items: [
+                { type: "fill", prompt: "Vacaciones en inglés: ___", answer: "holiday", altAnswers: ["vacation", "holidays"], explanation: "'Holiday' (o 'vacation') significa vacaciones." },
+                { type: "fill", prompt: "Montañas en inglés: ___", answer: "mountains", explanation: "'Mountains' significa montañas." },
+                { type: "fill", prompt: "Emocionado en inglés: ___", answer: "excited", explanation: "'Excited' significa emocionado." },
+                { type: "fill", prompt: "Recuerdo de viaje en inglés: ___", answer: "souvenir", explanation: "'Souvenir' es recuerdo de viaje." },
+                { type: "fill", prompt: "Viaje / excursión en inglés (4 letras): ___", answer: "trip", explanation: "'Trip' significa viaje o excursión." }
               ]
             }
           ],
           level3: [
             {
               id: "ex_m7_f3a",
-              title: "Nivel 3 (Avanzado) — Corrige el error",
-              instruction: "Escribe la forma correcta.",
+              title: "Nivel Difícil — Ejercicio 1: Detecta y corrige el error",
+              instruction: "Escribe la forma correcta que corrige cada error.",
               items: [
                 { type: "fill", prompt: "Error: 'He didn't went to school yesterday.' → Verbo correcto:", answer: "go", explanation: "Tras 'didn't' siempre va el infinitivo: 'go'." },
-                { type: "fill", prompt: "Error: 'There was many people at the hotel.' → Verbo correcto:", answer: "were", explanation: "'Many people' es plural → 'There were'." }
+                { type: "fill", prompt: "Error: 'There was many people at the hotel.' → Verbo correcto:", answer: "were", explanation: "'Many people' es plural → 'There were'." },
+                { type: "fill", prompt: "Error: 'Did you saw the museum?' → Verbo correcto:", answer: "see", explanation: "Tras 'Did' el verbo va en infinitivo: 'see'." },
+                { type: "fill", prompt: "Error: 'We goed to the beach last week.' → Pasado correcto:", answer: "went", explanation: "'Go' es irregular: 'went'." },
+                { type: "fill", prompt: "Error: 'I wasn't watch TV last night.' → Auxiliar correcto:", answer: "didn't", altAnswers: ["did not"], explanation: "Con verbos normales como 'watch' usamos 'didn't', no 'wasn't'." }
               ]
             },
             {
               id: "ex_m7_f3b",
-              title: "Nivel 3 (Avanzado) — Integración",
-              instruction: "Completa el texto.",
+              title: "Nivel Difícil — Ejercicio 2: Cloze integrador (Diario)",
+              instruction: "Completa el diario sin opciones cerradas.",
               items: [
-                { type: "fill", prompt: "Did you ___ (buy) a souvenir?", answer: "buy", explanation: "Tras 'Did' usamos el infinitivo: 'buy'." },
-                { type: "fill", prompt: "The trip was ___ (increíble)!", answer: "amazing", explanation: "'Amazing' significa increíble." }
+                { type: "fill", prompt: "Did you ___ (buy) a souvenir in Rome?", answer: "buy", explanation: "Tras 'Did' usamos el infinitivo: 'buy'." },
+                { type: "fill", prompt: "The trip was ___ (increíble)!", answer: "amazing", explanation: "'Amazing' significa increíble." },
+                { type: "fill", prompt: "We travelled to the mountains ___ car.", answer: "by", explanation: "Con medios de transporte usamos 'by': by car / by train." },
+                { type: "fill", prompt: "My parents ___ (eat) paella near the beach.", answer: "ate", explanation: "Pasado irregular de 'eat' → 'ate'." },
+                { type: "fill", prompt: "Three days ___ (hace), we visited a museum.", answer: "ago", explanation: "'Three days ago' = hace tres días." }
+              ]
+            },
+            {
+              id: "ex_m7_f3c",
+              title: "Nivel Difícil — Ejercicio 3: Construcción y transformación",
+              instruction: "Escribe la frase completa en inglés.",
+              items: [
+                { type: "fill", prompt: "Pasa a pasado: 'I go to the beach.' (añade yesterday) → ___", answer: "I went to the beach yesterday.", altAnswers: ["I went to the beach yesterday"], explanation: "'Go' cambia a 'went' en Past Simple." },
+                { type: "fill", prompt: "Pasa a negativa: 'She bought a souvenir.' → ___", answer: "She didn't buy a souvenir.", altAnswers: ["She didn't buy a souvenir", "She did not buy a souvenir", "She did not buy a souvenir."], explanation: "Usamos 'didn't' y 'bought' vuelve a 'buy'." },
+                { type: "fill", prompt: "Pasa a pregunta: 'They were tired.' → ___", answer: "Were they tired?", altAnswers: ["Were they tired"], explanation: "Con 'was/were' no usamos 'Did'; invertimos 'Were they...?'" },
+                { type: "fill", prompt: "Traduce: Estaba muy emocionado ayer. → ___", answer: "I was very excited yesterday.", altAnswers: ["I was very excited yesterday"], explanation: "'I was' + very excited + yesterday." },
+                { type: "fill", prompt: "Ordena: last / train / by / travelled / We / weekend → ___", answer: "We travelled by train last weekend.", altAnswers: ["We travelled by train last weekend", "We traveled by train last weekend"], explanation: "Sujeto + verbo + transporte + marcador de tiempo." }
               ]
             }
           ]
@@ -2255,60 +2630,114 @@
           level1: [
             {
               id: "ex_m8_f1a",
-              title: "Nivel 1 (Básico) — Be going to y profesiones",
+              title: "Nivel Fácil — Ejercicio 1: Be going to y profesiones",
               instruction: "Selecciona la opción correcta.",
               items: [
                 { type: "mcq", prompt: "We ___ going to celebrate tonight!", options: ["am", "is", "are"], answer: "are", explanation: "'We' usa 'are going to'." },
-                { type: "mcq", prompt: "A ___ cooks delicious food in a restaurant.", options: ["chef", "vet", "engineer"], answer: "chef", explanation: "'Chef' significa cocinero." }
+                { type: "mcq", prompt: "A ___ cooks delicious food in a restaurant.", options: ["chef", "vet", "engineer"], answer: "chef", explanation: "'Chef' significa cocinero." },
+                { type: "mcq", prompt: "I ___ going to pass my English exam!", options: ["am", "is", "are"], answer: "am", explanation: "'I' usa 'am going to'." },
+                { type: "mcq", prompt: "A ___ helps sick animals.", options: ["vet", "designer", "programmer"], answer: "vet", explanation: "'Vet' significa veterinario/a." },
+                { type: "mcq", prompt: "She ___ going to travel next summer.", options: ["am", "is", "are"], answer: "is", explanation: "'She' usa 'is going to'." }
               ]
             },
             {
               id: "ex_m8_f1b",
-              title: "Nivel 1 (Básico) — Conectores",
+              title: "Nivel Fácil — Ejercicio 2: Conectores básicos",
               instruction: "Elige el conector correcto.",
               items: [
                 { type: "mcq", prompt: "I am tired, ___ I am going to go to bed early.", options: ["so", "because", "first"], answer: "so", explanation: "'So' indica consecuencia (así que)." },
-                { type: "mcq", prompt: "I have a project ___ an exam tomorrow.", options: ["but", "and", "because"], answer: "and", explanation: "'And' suma dos elementos." }
+                { type: "mcq", prompt: "I have a project ___ an exam tomorrow.", options: ["but", "and", "because"], answer: "and", explanation: "'And' suma dos ideas." },
+                { type: "mcq", prompt: "I practise English every day ___ I want to improve.", options: ["because", "but", "finally"], answer: "because", explanation: "'Because' explica el motivo (porque)." },
+                { type: "mcq", prompt: "I love Art, ___ I don't like Maths.", options: ["and", "but", "so"], answer: "but", explanation: "'But' expresa contraste (pero)." },
+                { type: "mcq", prompt: "___, do your homework. Then, play video games.", options: ["First", "Because", "So"], answer: "First", explanation: "'First' (primero) inicia una secuencia." }
+              ]
+            },
+            {
+              id: "ex_m8_f1c",
+              title: "Nivel Fácil — Ejercicio 3: Estudio, metas y profesiones",
+              instruction: "Elige la palabra adecuada.",
+              items: [
+                { type: "mcq", prompt: "A ___ creates websites and mobile apps.", options: ["programmer", "doctor", "chef"], answer: "programmer", explanation: "'Programmer' es programador/a." },
+                { type: "mcq", prompt: "I use a ___ when I don't know a word.", options: ["dictionary", "university", "birthday party"], answer: "dictionary", explanation: "'Dictionary' significa diccionario." },
+                { type: "mcq", prompt: "My ___ is to speak English fluently.", options: ["goal", "fail", "vet"], answer: "goal", explanation: "'Goal' significa meta / objetivo." },
+                { type: "mcq", prompt: "A ___ works in a hospital and helps patients.", options: ["doctor", "artist", "chef"], answer: "doctor", explanation: "'Doctor' es médico/a." },
+                { type: "mcq", prompt: "If you don't study, you can ___ the exam.", options: ["pass", "fail", "celebrate"], answer: "fail", explanation: "'Fail' significa suspender." }
               ]
             }
           ],
           level2: [
             {
               id: "ex_m8_f2a",
-              title: "Nivel 2 (Intermedio) — Repaso de tiempos",
-              instruction: "Elige el tiempo verbal correcto.",
+              title: "Nivel Medio — Ejercicio 1: Repaso integrador de los 4 tiempos",
+              instruction: "Elige el tiempo verbal correcto según la pista.",
               items: [
                 { type: "mcq", prompt: "Look! She ___ a dictionary right now.", options: ["uses", "is using", "used"], answer: "is using", explanation: "'Look!' + 'right now' → Present Continuous." },
-                { type: "mcq", prompt: "Last year, I ___ my English a lot.", options: ["improved", "improve", "am going to improve"], answer: "improved", explanation: "'Last year' → Past Simple." }
+                { type: "mcq", prompt: "Last year, I ___ my English a lot.", options: ["improved", "improve", "am going to improve"], answer: "improved", explanation: "'Last year' → Past Simple." },
+                { type: "mcq", prompt: "Every afternoon, we ___ English for 20 minutes.", options: ["practise", "practised", "are practising"], answer: "practise", explanation: "'Every afternoon' (rutina) → Present Simple." },
+                { type: "mcq", prompt: "Tomorrow, they ___ present their school project.", options: ["presented", "are going to", "present"], answer: "are going to", explanation: "'Tomorrow' (plan futuro) → 'are going to'." },
+                { type: "mcq", prompt: "Yesterday, he ___ pass the exam? — Yes, he did!", options: ["Does", "Is", "Did"], answer: "Did", explanation: "'Yesterday' y 'Yes, he did' → Past Simple ('Did')." }
               ]
             },
             {
               id: "ex_m8_f2b",
-              title: "Nivel 2 (Intermedio) — Huecos",
-              instruction: "Completa las frases.",
+              title: "Nivel Medio — Ejercicio 2: Huecos con be going to y estudio",
+              instruction: "Escribe la forma correcta en cada hueco.",
               items: [
                 { type: "fill", prompt: "He ___ (no va a) fail the exam because he studied a lot.", answer: "isn't going to", altAnswers: ["is not going to"], explanation: "Negativa con 'He' → 'isn't going to'." },
-                { type: "fill", prompt: "I want to go to ___ (universidad) in the future.", answer: "university", explanation: "'University' significa universidad." }
+                { type: "fill", prompt: "I want to go to ___ (universidad) in the future.", answer: "university", explanation: "'University' significa universidad." },
+                { type: "fill", prompt: "___ (Are/Is) they going to celebrate their birthday?", answer: "Are", explanation: "Pregunta con 'they' → 'Are they going to...?'" },
+                { type: "fill", prompt: "We are going to ___ (practicar) Writing tomorrow.", answer: "practise", altAnswers: ["practice"], explanation: "'Practise' (UK) / 'practice' (US) significa practicar." },
+                { type: "fill", prompt: "My sister wants to be an ___ (ingeniera).", answer: "engineer", explanation: "'Engineer' significa ingeniero/a." }
+              ]
+            },
+            {
+              id: "ex_m8_f2c",
+              title: "Nivel Medio — Ejercicio 3: Conectores en párrafo",
+              instruction: "Escribe el conector adecuado (and, but, because, so, finally).",
+              items: [
+                { type: "fill", prompt: "I want to be a designer ___ (porque) I love Art.", answer: "because", explanation: "Causa → 'because'." },
+                { type: "fill", prompt: "She studied hard, ___ (así que) she passed with a 9!", answer: "so", explanation: "Consecuencia → 'so'." },
+                { type: "fill", prompt: "He wants to travel to Italy, ___ (pero) he hasn't got money.", answer: "but", explanation: "Contraste → 'but'." },
+                { type: "fill", prompt: "First, plan your text. Then, write it. ___ (Finalmente), check it!", answer: "Finally", explanation: "'Finally' cierra una secuencia." },
+                { type: "fill", prompt: "Next summer I am going to visit Lisbon ___ (y) Porto.", answer: "and", explanation: "Unir elementos → 'and'." }
               ]
             }
           ],
           level3: [
             {
               id: "ex_m8_f3a",
-              title: "Nivel 3 (Avanzado) — Corrige el error",
-              instruction: "Escribe la corrección.",
+              title: "Nivel Difícil — Ejercicio 1: Detecta y corrige el error",
+              instruction: "Escribe la corrección exacta de cada frase.",
               items: [
-                { type: "fill", prompt: "Error: 'I going to practise English tomorrow.' → Escribe las 3 palabras correctas:", answer: "am going to", explanation: "Siempre falta el verbo 'to be' delante de 'going to': 'I am going to'." },
-                { type: "fill", prompt: "Error: 'She didn't passed the exam.' → Verbo correcto:", answer: "pass", explanation: "Después de 'didn't' el verbo va sin -ed." }
+                { type: "fill", prompt: "Error: 'I going to practise English tomorrow.' → Escribe las 3 palabras correctas:", answer: "am going to", explanation: "Siempre hace falta 'to be' delante de 'going to': 'I am going to'." },
+                { type: "fill", prompt: "Error: 'She didn't passed the exam.' → Verbo correcto:", answer: "pass", explanation: "Después de 'didn't' el verbo va en infinitivo sin -ed." },
+                { type: "fill", prompt: "Error: 'They are going to visits their cousins.' → Verbo correcto:", answer: "visit", explanation: "Después de 'going to' el verbo va en infinitivo: 'visit'." },
+                { type: "fill", prompt: "Error: 'He is a engineer.' → Artículo correcto:", answer: "an", explanation: "'Engineer' empieza por vocal → 'an engineer'." },
+                { type: "fill", prompt: "Error: 'Do you going to study tonight?' → Auxiliar correcto:", answer: "Are", explanation: "Las preguntas con 'be going to' usan 'Am/Is/Are', nunca 'Do'." }
               ]
             },
             {
               id: "ex_m8_f3b",
-              title: "Nivel 3 (Avanzado) — Puente final",
-              instruction: "Completa el párrafo integrador.",
+              title: "Nivel Difícil — Ejercicio 2: Cloze integrador final",
+              instruction: "Completa el párrafo puente a Secundaria sin pistas cerradas.",
               items: [
                 { type: "fill", prompt: "First, do your homework. ___ (Luego), you can play video games.", answer: "Then", explanation: "'Then' significa luego / después." },
-                { type: "fill", prompt: "Are you ___ to travel next summer?", answer: "going", explanation: "Estructura 'Are you going to + verbo?'." }
+                { type: "fill", prompt: "Are you ___ to travel next summer?", answer: "going", explanation: "Estructura 'Are you going to + verbo?'." },
+                { type: "fill", prompt: "Yesterday, I ___ (have) a birthday party with my classmates.", answer: "had", explanation: "Pasado irregular de 'have' → 'had'." },
+                { type: "fill", prompt: "Right now, my English ___ (be) improving a lot!", answer: "is", explanation: "Present Continuous con 'my English' ('It') → 'is improving'." },
+                { type: "fill", prompt: "I am happy ___ I finished all eight modules!", answer: "because", explanation: "Explica la causa → 'because'." }
+              ]
+            },
+            {
+              id: "ex_m8_f3c",
+              title: "Nivel Difícil — Ejercicio 3: Construcción de frases (Puente a Secundaria)",
+              instruction: "Escribe la frase completa en inglés.",
+              items: [
+                { type: "fill", prompt: "Ordena: going / am / I / improve / to / English / my → ___", answer: "I am going to improve my English.", altAnswers: ["I am going to improve my English", "I'm going to improve my English", "I'm going to improve my English."], explanation: "Sujeto + am going to + infinitivo + complemento." },
+                { type: "fill", prompt: "Pasa a negativa: 'She is going to fail.' → ___", answer: "She isn't going to fail.", altAnswers: ["She isn't going to fail", "She is not going to fail", "She is not going to fail."], explanation: "Negativa con 'She' → 'isn't going to'." },
+                { type: "fill", prompt: "Pasa a pregunta: 'You are going to be a doctor.' → ___", answer: "Are you going to be a doctor?", altAnswers: ["Are you going to be a doctor"], explanation: "Invertimos 'Are' y 'you'." },
+                { type: "fill", prompt: "Traduce: Mañana voy a celebrar mi cumpleaños. → Tomorrow, ___ my birthday.", answer: "I am going to celebrate", altAnswers: ["I'm going to celebrate"], explanation: "'I am going to celebrate'." },
+                { type: "fill", prompt: "Traduce: Quiero ser programador porque me encanta la tecnología. → I want to be a programmer ___.", answer: "because I love technology", altAnswers: ["because I love technology."], explanation: "'because I love technology'." }
               ]
             }
           ]
@@ -2829,16 +3258,16 @@
         `;
       } else if (state.activeTab === "final") {
         const levels = [
-          { id: "level1", label: "Nivel 1 · Básico" },
-          { id: "level2", label: "Nivel 2 · Intermedio" },
-          { id: "level3", label: "Nivel 3 · Avanzado / Reto" }
+          { id: "level1", label: "Nivel 1 · Fácil (3 ejercicios)" },
+          { id: "level2", label: "Nivel 2 · Medio (3 ejercicios)" },
+          { id: "level3", label: "Nivel 3 · Difícil (3 ejercicios)" }
         ];
         const exercises = mod.finalChallenge[state.activeFinalLevel] || [];
         tabBody = `
           <div class="space-y-6">
             <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
-              <h3 class="font-extrabold text-brand-900 mb-1">Bloque final de consolidación (3 niveles)</h3>
-              <p class="text-sm text-slate-600 mb-4">Practica de forma integrada toda la gramática y las 20 palabras de vocabulario del Módulo ${mod.number}.</p>
+              <h3 class="font-extrabold text-brand-900 mb-1">Bloque final de consolidación (9 ejercicios · 45 frases)</h3>
+              <p class="text-sm text-slate-600 mb-4">Practica de forma intensiva toda la gramática y las 20 palabras de vocabulario del Módulo ${mod.number}: 3 ejercicios de 5 frases en cada nivel.</p>
               <div class="flex flex-wrap gap-2">
                 ${levels.map((lv) => `
                   <button type="button" data-action="switch-final-level" data-level="${lv.id}" class="min-h-[42px] px-4 py-2 rounded-xl text-sm font-bold border transition ${state.activeFinalLevel === lv.id ? "bg-brand-900 text-white border-brand-900" : "bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200"}">${lv.label}</button>
@@ -3176,7 +3605,7 @@
             <div id="teacher-login-error" class="hidden text-xs font-bold text-red-700"></div>
             <button type="submit" class="w-full min-h-[46px] rounded-xl bg-brand-900 hover:bg-brand-800 text-white font-bold text-sm transition">Entrar al Panel Docente</button>
           </form>
-          <p class="text-[11px] text-slate-400 mt-3">Clave por defecto en demo: <code>profe2026</code></p>
+          <p class="text-[11px] text-slate-400 mt-3">Acceso exclusivo para el profesorado.</p>
         `);
       } else if (action === "logout") {
         state.student = null;
